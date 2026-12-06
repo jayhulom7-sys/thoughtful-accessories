@@ -8,7 +8,7 @@
   <meta name="description" content="Descubra acessórios para telemóvel escolhidos a dedo: capas, carregadores, cabos, películas, auriculares e power banks. Encomende online em Portugal.">
   <meta name="keywords" content="acessórios telemóvel, capas telemóvel, carregadores USB-C, cabos, película protetora, auriculares, power bank, Portugal">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Acessórios para telemóvel, escolhidos com cuidado | Thoughtful Accessories">
+  <meta property="og:title" content="Acessórios para telemóvel em Portugal | Tudo para Telemóvel">
   <meta property="og:description" content="Tudo o que o seu telemóvel precisa. Descubra capas, carregadores, cabos e muito mais, com entrega em Portugal.">
   <meta property="og:locale" content="pt_PT">
   <link rel="alternate" hreflang="en" href="./">
@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Montserrat:wght@700&display=swap" rel="stylesheet">
-  <title>Acessórios para telemóvel em Portugal | Thoughtful Accessories</title>
+  <title>Acessórios para telemóvel em Portugal | Tudo para Telemóvel</title>
   <style>
     :root {
       color-scheme: light;
@@ -44,8 +44,9 @@
     .announcement { background: var(--green); color: #fff; text-align: center; padding: 9px 16px; font-size: 11px; letter-spacing: .11em; text-transform: uppercase; }
     .header { position: sticky; top: 0; z-index: 20; background: rgba(248,248,245,.94); border-bottom: 1px solid rgba(32,35,31,.08); backdrop-filter: blur(14px); }
     .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { flex: 0 0 auto; display: inline-flex; align-items: center; width: clamp(130px, 15.5vw, 195px); height: 64px; overflow: hidden; line-height: 1; transition: transform .22s ease; }
-    .brand img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 44%; transition: transform .22s ease, filter .22s ease; }
+    .brand { flex: 0 0 auto; display: inline-flex; align-items: center; width: auto; height: auto; overflow: visible; line-height: 1; transition: transform .22s ease; }
+    .brand-wordmark { display: inline-block; white-space: nowrap; font-family: var(--heading); font-size: clamp(14px, 1.25vw, 16px); font-weight: 700; letter-spacing: -.04em; }
+    .brand-dot { color: #d4af37; }
     .nav-links { display: flex; align-items: center; gap: clamp(17px, 3vw, 37px); color: #4c5049; font-size: 12px; }
     .nav-links a:hover, .nav-links button:hover, .footer a:hover { color: var(--green); }
     .nav-end { display: flex; align-items: center; gap: 12px; }
@@ -197,7 +198,6 @@
       .wrap { width: min(100% - 32px, 600px); }
       .announcement { font-size: 9px; }
       .nav { min-height: 62px; }
-      .brand { width: clamp(130px, 39vw, 154px); height: 51px; }
       .nav-links { display: none; position: absolute; top: 61px; left: 0; right: 0; padding: 18px 22px 22px; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 18px; }
       .nav-links.is-open { display: flex; }
       .menu-toggle { display: grid; place-items: center; }
@@ -338,7 +338,7 @@
     @media (hover: hover) and (pointer: fine) {
       .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
       .brand:hover { transform: translateY(-2px); }
-      .brand:hover img { transform: scale(1.025); filter: drop-shadow(0 3px 5px #d4af3770); }
+      .brand:hover .brand-wordmark { transform: translateY(-1px); }
       .bag-link:hover { color: var(--green); }
       .button:hover { transform: translateY(-3px); box-shadow: 0 7px 18px #0f0f0f20; }
       .button:hover svg { transform: translateX(3px); }
@@ -364,11 +364,11 @@
     @media (prefers-reduced-motion: reduce) {
       .nav-links a::after, .product, .product-image svg, .category, .guide, .review-card,
       .category-art, .guide-icon, .product-tag, .filter, .bag-link, .lang button,
-      .menu-toggle, .brand, .brand img, .hero-art, .phone, .case, .whatsapp,
+      .menu-toggle, .brand, .brand-wordmark, .hero-art, .phone, .case, .whatsapp,
       .text-link span:last-child, .product-buy span:last-child {
         transition-duration: .01ms !important;
       }
-      .brand:hover, .brand:hover img, .button:hover, .hero-art:hover .phone,
+      .brand:hover, .brand:hover .brand-wordmark, .button:hover, .hero-art:hover .phone,
       .hero-art:hover .case, .hero-art:hover .hero-sticker, .category:hover, .product:hover, .guide:hover,
       .review-card:hover, .whatsapp:hover { transform: none; }
     }
@@ -758,13 +758,83 @@
     @media (max-width: 480px) {
       .hero-art { height: 240px; }
     }
+    .brand-wordmark { color: #0f0f0f; }
+    .brand-dot { color: #d4af37; }
+    .hero .eyebrow, .hero h1 em, .text-link span, .trust-item svg,
+    .category-art svg, .guide-icon { color: #0f0f0f; }
+    .hero .eyebrow { border-color: #d5d5d5; color: #0f0f0f; }
+    .hero .eyebrow::before { background: #0f0f0f; }
+    .hero-category-link { border-color: #0f0f0f; }
+    .hero-category-link:focus-visible { outline-color: #0f0f0f; }
+    .hero-category-link:hover { background: #0f0f0f; color: #fff; box-shadow: none; }
+    .nav-links a::after { background: #0f0f0f; }
+    .button, .hero .button, .story-copy .button, .guides-cta .button,
+    .checkout-box .button, .cart-checkout, .product-buy {
+      border-color: #0f0f0f;
+      background: #0f0f0f;
+      color: #fff;
+      box-shadow: none;
+    }
+    .button:hover, .hero .button:hover, .story-copy .button:hover,
+    .guides-cta .button:hover, .checkout-box .button:hover,
+    .cart-checkout:hover, .product-buy:hover {
+      border-color: #292929;
+      background: #292929;
+      color: #fff;
+      box-shadow: none;
+    }
+    .product-buy span:last-child { color: #fff; }
+    .checkout-box .button span:last-child { border-color: #ffffff40; }
+    .product-grid .product .product-image { background: #fff; }
+    .product-grid .product .product-image::before,
+    .product-grid .product .product-image::after { display: none; }
+    .product-image svg { color: #0f0f0f; filter: none; }
+    .product-tag { border: 1px solid #e3e3e3; background: #fff; color: #0f0f0f; box-shadow: none; }
+    .price-template .discount, .price-template .saving {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 4px 8px;
+      background: #d4af37;
+      color: #0f0f0f;
+      font-weight: 700;
+    }
+    .product:hover { border-color: #c0c0c0; }
+    .filter:not([aria-pressed="true"]):hover { border-color: #0f0f0f; background: #f3f3f3; color: #0f0f0f; }
+    .category-art::before { background: #f3f3f3; box-shadow: inset 0 0 0 1px #e3e3e3, 0 10px 24px #0f0f0f0d; }
+    .category:hover { border-color: #c0c0c0; }
+    .category:hover .category-art::before { box-shadow: inset 0 0 0 1px #c0c0c0, 0 14px 28px #0f0f0f18; }
+    .category:hover .category-count { border-color: #c0c0c0; background: #f3f3f3; color: #0f0f0f; }
+    .trust-item svg { border-color: #e3e3e3; background: #fff; }
+    .trust-item:hover { border-color: #c0c0c0; background: #f7f7f7; }
+    .trust-item:hover svg { color: #0f0f0f; }
+    .guide-icon { border-color: #d5d5d5; background: #f7f7f7; }
+    .guide::after { background: radial-gradient(circle, #0f0f0f0d 0%, transparent 72%); }
+    .guide:hover .guide-icon { background: #e8e8e8; color: #0f0f0f; }
+    .guide:hover, .review-card:hover { border-color: #c0c0c0; }
+    .review-card::before { background: linear-gradient(90deg, #a0a0a0, #e0e0e0 70%, transparent); }
+    .review-card::after { display: none; }
+    .rating-summary { border-color: #e3e3e3; background: #fff; }
+    .stars { color: #333; }
+    .avatar { border-color: #d5d5d5; background: #f3f3f3; }
+    .review-disclaimer { border-left-color: #a0a0a0; background: #f7f7f7; }
+    .story-art::after { background: linear-gradient(135deg, #d5d5d5, #f3f3f3 55%, #bdbdbd); }
+    .checkout-box { border-color: #333; background: linear-gradient(120deg, #0f0f0f, #191919 58%, #101010); }
+    .checkout-box::before { border-color: #ffffff20; box-shadow: inset 0 0 0 22px #ffffff08, inset 0 0 0 23px #ffffff16; }
+    .checkout-box .eyebrow { color: #fff; }
+    .cart-remove:hover { border-color: #c0c0c0; background: #f3f3f3; }
+    .brand:focus-visible, .button:focus-visible, .hero-category-link:focus-visible,
+    .product-buy:focus-visible, .filter:focus-visible, .cart-checkout:focus-visible {
+      outline: 2px solid #0f0f0f;
+      box-shadow: 0 0 0 4px #0f0f0f20;
+    }
   </style>
 </head>
 <body>
-  <div class="announcement" data-i18n="announcement">Thoughtful accessories for your everyday</div>
+  <div class="announcement" data-i18n="announcement">Acessórios para o seu dia a dia</div>
   <header class="header">
     <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#" aria-label="Thoughtful Accessories home"><img src="./thoughtful-accessories-logo.png" alt=""></a>
+      <a class="brand" href="#" aria-label="Tudo para Telemóvel home"><span class="brand-wordmark">Tudo para Telemóvel<span class="brand-dot" aria-hidden="true">.</span></span></a>
       <div class="nav-links" id="nav-links">
         <a href="#shop" data-i18n="navShop">Shop</a>
         <a href="#categories" data-i18n="navCategories">Categories</a>
@@ -794,7 +864,7 @@
         <h1 id="hero-title" aria-label="Everything your phone needs."><span data-i18n="heroTitle" data-typewriter-part aria-hidden="true">Everything your phone</span> <em data-i18n="heroEm" data-typewriter-part aria-hidden="true">needs.</em></h1>
         <p class="hero-copy" data-i18n="heroCopy">A better everyday starts with the little things. Discover considered cases, dependable charging and clever accessories made to keep up.</p>
         <div class="actions">
-          <a class="button" href="#shop"><span data-i18n="heroCta">Shop Accessories Now</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+          <a class="button" href="#shop"><span data-i18n="heroCta">Shop now</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
         </div>
         <nav class="hero-category-links" aria-label="Shop by category" data-i18n-aria-label="heroCategoriesLabel">
           <a class="hero-category-link" href="#shop" data-filter-link="cases" data-i18n="heroCatCases">Capas</a>
@@ -936,12 +1006,12 @@
   <footer class="footer">
     <div class="wrap">
       <div class="footer-main">
-        <div class="footer-brand"><a class="brand" href="#" aria-label="Thoughtful Accessories home"><img src="./thoughtful-accessories-logo.png" alt=""></a><p data-i18n="footerBrand">Thoughtful accessories for the phone you already love.</p></div>
+        <div class="footer-brand"><a class="brand" href="#" aria-label="Tudo para Telemóvel home"><span class="brand-wordmark">Tudo para Telemóvel<span class="brand-dot" aria-hidden="true">.</span></span></a><p data-i18n="footerBrand">Acessórios para o telemóvel que já adora.</p></div>
         <div><h3 data-i18n="footerExplore">Explore</h3><div class="footer-links"><a href="#shop" data-i18n="navShop">Shop</a><a href="#categories" data-i18n="navCategories">Categories</a><a href="#guides" data-i18n="navGuides">Guides</a></div></div>
         <div><h3 data-i18n="footerContact">Get in touch</h3><div class="footer-links"><a href="tel:+31402025596">+31 (0)40 202 5596</a><a href="mailto:info@4phones.eu">info@4phones.eu</a></div></div>
         <div><h3 data-i18n="footerHours">We're here for you</h3><div class="footer-links"><span data-i18n="hours">Monday to Friday</span><span>9:00–18:00</span><a href="https://wa.me/31402025596" target="_blank" rel="noopener noreferrer" data-i18n="footerWhatsapp">Chat on WhatsApp ↗</a></div></div>
       </div>
-      <div class="footer-bottom"><span>© <span id="year">2026</span> Thoughtful Accessories. <span data-i18n="rights">All rights reserved.</span></span><span data-i18n="footerPayment">Secure payment options coming soon · IfthenPay</span></div>
+      <div class="footer-bottom"><span>© <span id="year">2026</span> Tudo para Telemóvel. <span data-i18n="rights">All rights reserved.</span></span><span data-i18n="footerPayment">Secure payment options coming soon · IfThenPay</span></div>
     </div>
   </footer>
 
@@ -970,26 +1040,26 @@
   <script>
     const translations = {
       en: {
-        announcement: "Thoughtful accessories for your everyday", cartTitle: "Your cart", cartEmpty: "Your cart is empty.", cartTotal: "Total:", cartQuantity: "Quantity", cartCheckout: "Checkout via IfThenPay", cartClose: "Close cart", cartOpen: "Open cart", cartRemove: "Remove item", navShop: "Shop", navCategories: "Categories", navOurApproach: "Our approach", navGuides: "Guides", navCart: "Cart",
-        heroEyebrow: "Thoughtful accessories for your phone", heroTitle: "Everything your phone", heroEm: "needs.", heroCopy: "A better everyday starts with the little things. Discover considered cases, dependable charging and clever accessories made to keep up.", heroCta: "Shop Accessories Now", heroCategoriesLabel: "Shop by category", heroCatCases: "Cases", heroCatChargers: "Chargers", heroCatCables: "Cables", heroCatScreen: "Screen protectors",
+        announcement: "Accessories for your everyday", cartTitle: "Your cart", cartEmpty: "Your cart is empty.", cartTotal: "Total:", cartQuantity: "Quantity", cartCheckout: "Checkout via IfThenPay", cartClose: "Close cart", cartOpen: "Open cart", cartRemove: "Remove item", navShop: "Shop", navCategories: "Categories", navOurApproach: "Our approach", navGuides: "Guides", navCart: "Cart",
+        heroEyebrow: "Accessories for your phone", heroTitle: "Everything your phone", heroEm: "needs.", heroCopy: "A better everyday starts with the little things. Discover considered cases, dependable charging and clever accessories made to keep up.", heroCta: "Shop now", heroCategoriesLabel: "Shop by category", heroCatCases: "Cases", heroCatChargers: "Chargers", heroCatCables: "Cables", heroCatScreen: "Screen protectors",
         trustDelivery: "Delivery across Portugal", trustQuality: "Picked for quality", trustHelp: "Here if you need us", trustSecure: "Secure checkout coming soon",
         categoriesEyebrow: "The good stuff", categoriesTitle: "Shop by category", categoriesCopy: "Small upgrades, big everyday difference. Find the right companion for your phone.", catCases: "Phone cases", catChargers: "Chargers", catCables: "Cables", catScreen: "Screen protectors", catEarbuds: "Earbuds", catPower: "Power banks", countCases: "2 picks", countChargers: "3 picks", countCables: "1 pick", countScreen: "1 pick", countEarbuds: "1 pick", countPower: "1 pick",
-        shopEyebrow: "A few everyday favourites", shopTitle: "Good things, picked for you", shopCopy: "Just the useful things. Thoughtfully chosen for the way you use your phone.", filterAll: "All accessories", tagPopular: "Everyday essential", tagOnTheGo: "On the go", tagScreen: "Screen care", tagCase: "A little extra protection", modelLabel: "Model", productCta: "Add to Cart", productsNote: "Product imagery is illustrative. Final supplier photography and confirmed model codes will be added before launch.",
+        shopEyebrow: "A few everyday favourites", shopTitle: "Good things, picked for you", shopCopy: "Just the useful things. Thoughtfully chosen for the way you use your phone.", filterAll: "All accessories", tagPopular: "Everyday essential", tagOnTheGo: "On the go", tagScreen: "Screen care", tagCase: "A little extra protection", modelLabel: "Model", productCta: "Add to cart", productsNote: "Product imagery is illustrative. Final supplier photography and confirmed model codes will be added before launch.",
         storyEyebrow: "A little more thoughtful", storyTitle: "Because your phone deserves a little care.", storyCopy: "The right everyday accessories can help you enjoy your phone for longer. We make it easier to find useful, well-chosen pieces without the noise.", storyLink: "Shop Now",
         reviewsEyebrow: "A little love from customers", reviewsTitle: "Good words, good people", googleRating: "Google-style rating preview", reviewOne: "“Exactly what I needed. The case feels lovely and arrived beautifully packed.”", reviewTwo: "“Easy to find the right charger and the whole experience felt refreshingly simple.”", reviewThree: "“A really useful cable, great quality and no fuss. I’ll be back.”", reviewerOne: "Alex M. · sample review", reviewerTwo: "Joana R. · sample review", reviewerThree: "Taylor M. · sample review", reviewDisclaimer: "Preview content only: rating and sample reviews are illustrative, not verified customer feedback.",
         guidesEyebrow: "A little help goes a long way", guidesTitle: "The accessory edit", guidesCopy: "Clear, simple advice to help you choose the everyday essentials that work for you.", guideCaseTitle: "How to choose a case that fits your life", guideCaseCopy: "From slim and simple to extra grip, start with the protection and feel you prefer.", guideChargeTitle: "A simple guide to choosing a charger", guideChargeCopy: "Understand watts, ports and what your phone actually needs.", guideCableTitle: "The right cable, without the guesswork", guideCableCopy: "USB-C, charging speed and everyday durability—explained simply.",
-        checkoutEyebrow: "Coming soon", checkoutTitle: "Your next favourite is just around the corner.", checkoutCopy: "Online checkout is being prepared. IfthenPay payment options for Portugal will be available at launch.", checkoutCta: "Shop Now", footerBrand: "Thoughtful accessories for the phone you already love.", footerExplore: "Explore", footerContact: "Get in touch", footerHours: "We're here for you", hours: "Monday to Friday", footerWhatsapp: "Chat on WhatsApp ↗", rights: "All rights reserved.", footerPayment: "Secure payment options coming soon · IfthenPay"
+        checkoutEyebrow: "Coming soon", checkoutTitle: "Your next favourite is just around the corner.", checkoutCopy: "Online checkout is being prepared. IfthenPay payment options for Portugal will be available at launch.", checkoutCta: "Shop now", footerBrand: "Accessories for the phone you already love.", footerExplore: "Explore", footerContact: "Get in touch", footerHours: "We're here for you", hours: "Monday to Friday", footerWhatsapp: "Chat on WhatsApp ↗", rights: "All rights reserved.", footerPayment: "Secure payment options coming soon · IfThenPay"
       },
       pt: {
         announcement: "Acessórios pensados para o seu dia a dia", cartTitle: "O seu carrinho", cartEmpty: "O carrinho está vazio.", cartTotal: "Total:", cartQuantity: "Quantidade", cartCheckout: "Finalizar compra via IfThenPay", cartClose: "Fechar carrinho", cartOpen: "Abrir carrinho", cartRemove: "Remover artigo", navShop: "Loja", navCategories: "Categorias", navOurApproach: "A nossa abordagem", navGuides: "Guias", navCart: "Carrinho",
-        heroEyebrow: "Acessórios pensados para o seu telemóvel", heroTitle: "Tudo o que o seu telemóvel", heroEm: "precisa.", heroCopy: "Um dia a dia melhor começa nas pequenas coisas. Descubra capas bem pensadas, carregadores fiáveis e acessórios práticos que acompanham o seu ritmo.", heroCta: "Comprar acessórios agora", heroCategoriesLabel: "Comprar por categoria", heroCatCases: "Capas", heroCatChargers: "Carregadores", heroCatCables: "Cabos", heroCatScreen: "Películas",
+        heroEyebrow: "Acessórios para o seu telemóvel", heroTitle: "Tudo o que o seu telemóvel", heroEm: "precisa.", heroCopy: "Um dia a dia melhor começa nas pequenas coisas. Descubra capas bem pensadas, carregadores fiáveis e acessórios práticos que acompanham o seu ritmo.", heroCta: "Comprar agora", heroCategoriesLabel: "Comprar por categoria", heroCatCases: "Capas", heroCatChargers: "Carregadores", heroCatCables: "Cabos", heroCatScreen: "Películas",
         trustDelivery: "Entregas em Portugal", trustQuality: "Qualidade selecionada", trustHelp: "Conte connosco", trustSecure: "Pagamento seguro em breve",
         categoriesEyebrow: "Essenciais do dia a dia", categoriesTitle: "Comprar por categoria", categoriesCopy: "Pequenas melhorias que fazem a diferença. Encontre o acessório ideal para o seu telemóvel.", catCases: "Capas para telemóvel", catChargers: "Carregadores", catCables: "Cabos", catScreen: "Películas protetoras", catEarbuds: "Auriculares", catPower: "Baterias externas", countCases: "2 opções", countChargers: "3 opções", countCables: "1 opção", countScreen: "1 opção", countEarbuds: "1 opção", countPower: "1 opção",
         shopEyebrow: "Favoritos para todos os dias", shopTitle: "Boas escolhas, para si", shopCopy: "Só o que é útil. Acessórios escolhidos a pensar na forma como usa o seu telemóvel.", filterAll: "Todos os acessórios", tagPopular: "Essencial do dia a dia", tagOnTheGo: "Sempre consigo", tagScreen: "Proteção do ecrã", tagCase: "Proteção extra", modelLabel: "Modelo", productCta: "Adicionar ao carrinho", productsNote: "As imagens são ilustrativas. As fotografias e referências definitivas do fornecedor serão adicionadas antes do lançamento.",
         storyEyebrow: "Escolhas com intenção", storyTitle: "O seu telemóvel merece um pouco mais de cuidado.", storyCopy: "Os acessórios certos ajudam a aproveitar o seu telemóvel durante mais tempo. Tornamos mais fácil encontrar peças úteis e bem escolhidas, sem complicações.", storyLink: "Comprar agora",
         reviewsEyebrow: "Opiniões de clientes", reviewsTitle: "Boas palavras, boas pessoas", googleRating: "Pré-visualização de avaliação estilo Google", reviewOne: "“Era mesmo o que precisava. A capa é muito agradável e chegou numa embalagem bonita.”", reviewTwo: "“Foi fácil encontrar o carregador certo. Uma experiência simples e sem complicações.”", reviewThree: "“Um cabo muito prático, com ótima qualidade. Vou voltar a comprar.”", reviewerOne: "Alex M. · avaliação de exemplo", reviewerTwo: "Joana R. · avaliação de exemplo", reviewerThree: "Taylor M. · avaliação de exemplo", reviewDisclaimer: "Conteúdo de pré-visualização: classificação e avaliações são exemplos ilustrativos, não correspondem a opiniões verificadas.",
         guidesEyebrow: "Uma pequena ajuda faz a diferença", guidesTitle: "Guia de acessórios", guidesCopy: "Conselhos simples para escolher os acessórios essenciais mais adequados a si.", guideCaseTitle: "Como escolher uma capa à sua medida", guideCaseCopy: "De uma capa simples e fina a uma opção com mais aderência: escolha a proteção e o toque ideais.", guideChargeTitle: "Um guia simples para escolher carregador", guideChargeCopy: "Saiba mais sobre watts, portas e o que o seu telemóvel realmente precisa.", guideCableTitle: "Como escolher o cabo certo, sem dúvidas", guideCableCopy: "USB-C, velocidade de carregamento e resistência explicados sem complicações.",
-        checkoutEyebrow: "Em breve", checkoutTitle: "O seu próximo favorito está quase a chegar.", checkoutCopy: "Estamos a preparar a loja online. Os pagamentos através da IfthenPay estarão disponíveis no lançamento em Portugal.", checkoutCta: "Comprar agora", footerBrand: "Acessórios pensados para o telemóvel que já adora.", footerExplore: "Explorar", footerContact: "Fale connosco", footerHours: "Estamos disponíveis", hours: "De segunda a sexta-feira", footerWhatsapp: "Fale connosco no WhatsApp ↗", rights: "Todos os direitos reservados.", footerPayment: "Pagamentos seguros em breve · IfthenPay"
+        checkoutEyebrow: "Em breve", checkoutTitle: "O seu próximo favorito está quase a chegar.", checkoutCopy: "Estamos a preparar a loja online. Os pagamentos através da IfthenPay estarão disponíveis no lançamento em Portugal.", checkoutCta: "Comprar agora", footerBrand: "Acessórios para o telemóvel que já adora.", footerExplore: "Explorar", footerContact: "Fale connosco", footerHours: "Estamos disponíveis", hours: "De segunda a sexta-feira", footerWhatsapp: "Fale connosco no WhatsApp ↗", rights: "Todos os direitos reservados.", footerPayment: "Pagamentos seguros em breve · IfthenPay"
       }
     };
 
@@ -1032,14 +1102,14 @@
         button.setAttribute("aria-pressed", String(button.dataset.lang === selected));
       });
       document.title = selected === "pt"
-        ? "Acessórios para telemóvel em Portugal | Thoughtful Accessories"
-        : "Phone Accessories for Everyday | Thoughtful Accessories";
+        ? "Acessórios para telemóvel em Portugal | Tudo para Telemóvel"
+        : "Phone Accessories for Everyday | Tudo para Telemóvel";
       document.querySelector('meta[name="description"]').content = selected === "pt"
         ? "Descubra acessórios para telemóvel escolhidos a dedo: capas, carregadores, cabos, películas, auriculares e baterias externas. Encomende online em Portugal."
         : "Discover thoughtfully selected phone accessories: cases, chargers, cables, screen protectors, earbuds and power banks. Shop online in Portugal.";
       document.querySelector('meta[property="og:title"]').content = selected === "pt"
-        ? "Acessórios para telemóvel, escolhidos com cuidado | Thoughtful Accessories"
-        : "Phone Accessories, Chosen with Care | Thoughtful Accessories";
+        ? "Acessórios para telemóvel em Portugal | Tudo para Telemóvel"
+        : "Phone Accessories for Everyday | Tudo para Telemóvel";
       document.querySelector('meta[property="og:description"]').content = selected === "pt"
         ? "Tudo o que o seu telemóvel precisa. Descubra capas, carregadores, cabos e muito mais, com entrega em Portugal."
         : "Everything your phone needs. Discover cases, chargers, cables and more, with delivery across Portugal.";
