@@ -149,14 +149,13 @@
     .guide-icon svg { width: 17px; }
     .guide h3 { max-width: 230px; margin: 21px 0 8px; font-size: 23px; line-height: 1.1; }
     .guide p { max-width: 270px; margin: 0; color: var(--muted); font-size: 10px; line-height: 1.7; }
-    .checkout { padding-block: 0 clamp(58px, 8vw, 100px); }
+    .checkout { scroll-margin-top: 95px; padding-block: 0 clamp(58px, 8vw, 100px); }
     .checkout-box { display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: clamp(25px,5vw,54px); background: var(--green); color: white; }
     .checkout-box .eyebrow { color: var(--lime); }
     .checkout-box h2 { margin-bottom: 9px; font-size: clamp(30px,4vw,43px); letter-spacing: -.035em; }
     .checkout-box p:not(.eyebrow) { margin: 0; color: #e0e8df; font-size: 11px; line-height: 1.7; }
     .checkout-box .button { flex-shrink: 0; border-color: var(--lime); background: var(--lime); color: var(--ink); }
     .checkout-box .button:hover { background: white; border-color: white; }
-    .checkout-anchor { display: block; height: 0; scroll-margin-top: 95px; }
     .cart-drawer { position: fixed; inset: 0 0 0 auto; width: min(430px, 100vw); height: 100vh; height: 100dvh; max-width: none; max-height: 100vh; max-height: 100dvh; margin: 0; border: 0; padding: 24px; background: #fff; color: var(--ink); box-shadow: -14px 0 44px #0f0f0f24; }
     .cart-drawer::backdrop { background: #0f0f0f80; }
     .cart-drawer[open] { display: flex; flex-direction: column; gap: 18px; }
@@ -923,8 +922,7 @@
       <div class="guides-cta"><a class="button" href="#shop"><span data-i18n="checkoutCta">Shop Now</span><span aria-hidden="true">↗</span></a></div>
     </section>
 
-    <span class="checkout-anchor" id="checkout"></span>
-    <section class="checkout wrap" aria-labelledby="checkout-title">
+    <section class="checkout wrap" id="checkout" aria-labelledby="checkout-title">
       <div class="checkout-box">
         <div><p class="eyebrow" data-i18n="checkoutEyebrow">Coming soon</p><h2 id="checkout-title" data-i18n="checkoutTitle">Your next favourite is just around the corner.</h2><p data-i18n="checkoutCopy">Online checkout is being prepared. IfthenPay payment options for Portugal will be available at launch.</p></div>
         <a class="button" href="#shop"><span data-i18n="checkoutCta">Shop Now</span><span aria-hidden="true">↗</span></a>
@@ -1100,7 +1098,12 @@
     });
     document.querySelector(".bag-link").addEventListener("click", openCart);
     document.querySelector("[data-cart-close]").addEventListener("click", () => cartDrawer.close());
-    document.querySelector("[data-cart-checkout]").addEventListener("click", () => cartDrawer.close());
+    document.querySelector("[data-cart-checkout]").addEventListener("click", () => {
+      cartDrawer.close();
+      window.setTimeout(() => {
+        document.getElementById("checkout").scrollIntoView({ block: "start" });
+      }, 0);
+    });
     cartDrawer.addEventListener("click", (event) => {
       if (event.target === cartDrawer) cartDrawer.close();
     });
