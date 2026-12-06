@@ -1381,6 +1381,7 @@
         if (product) element.textContent = product[selected];
       });
       if (catalogProducts !== null) renderCatalog(catalogProducts);
+      else productGrid.querySelectorAll(".product").forEach((card) => renderProductPricing(card, null));
       updateProductsNote();
       document.querySelectorAll("[data-lang]").forEach((button) => {
         button.setAttribute("aria-pressed", String(button.dataset.lang === selected));
