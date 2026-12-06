@@ -56,13 +56,16 @@
     .bag-link svg { width: 17px; height: 17px; }
     .menu-toggle { display: none; border: 0; padding: 7px; background: none; color: var(--ink); }
 
-    .hero { display: grid; grid-template-columns: 1fr .93fr; align-items: center; gap: clamp(24px, 5vw, 74px); padding-block: clamp(42px, 7vw, 91px) clamp(55px, 8vw, 106px); }
+    .hero { display: grid; grid-template-columns: 1fr .93fr; align-items: center; gap: clamp(24px, 5vw, 74px); padding-block: clamp(21px, 3.5vw, 45px) clamp(28px, 4vw, 53px); }
     .eyebrow { margin: 0 0 17px; color: var(--green); font-size: 10px; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
     h1, h2, h3, p { margin-top: 0; }
     .hero h1 { max-width: 610px; margin-bottom: 20px; font-size: clamp(45px, 7vw, 82px); line-height: .99; letter-spacing: -.055em; }
     .hero h1 em { color: var(--green); font-weight: 700; }
     .hero-copy { max-width: 430px; margin-bottom: 26px; color: var(--muted); font-size: 14px; line-height: 1.8; }
     .actions { display: flex; align-items: center; gap: 17px; flex-wrap: wrap; }
+    .hero-category-links { display: grid; grid-template-columns: repeat(4, max-content); gap: 8px; margin-top: 14px; }
+    .hero-category-link { min-height: 34px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #d4af37; border-radius: 999px; padding: 0 13px; background: #fff; color: #111; font-size: 10px; font-weight: 700; transition: background .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease; }
+    .hero-category-link:focus-visible { outline: 3px solid #d4af3770; outline-offset: 3px; }
     .button { min-height: 47px; display: inline-flex; align-items: center; justify-content: center; gap: 11px; padding: 0 21px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: white; font-size: 11px; font-weight: 700; transition: transform .18s ease, background .18s ease; }
     .button:hover { transform: translateY(-2px); background: var(--green); border-color: var(--green); }
     .button svg { width: 15px; }
@@ -198,10 +201,11 @@
       .nav-links { display: none; position: absolute; top: 61px; left: 0; right: 0; padding: 18px 22px 22px; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 18px; }
       .nav-links.is-open { display: flex; }
       .menu-toggle { display: grid; place-items: center; }
-      .hero { grid-template-columns: 1fr; gap: 27px; padding-block: 39px 48px; }
+      .hero { grid-template-columns: 1fr; gap: 14px; padding-block: 20px 24px; }
       .hero h1 { max-width: 500px; font-size: clamp(51px, 13vw, 75px); }
       .hero-copy { font-size: 13px; }
-      .hero-art { min-height: 290px; height: 75vw; max-height: 390px; }
+      .hero-art { min-height: 0; height: 260px; max-height: none; }
+      .hero-category-links { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 320px); }
       .trust-row { display: grid; grid-template-columns: 1fr 1fr; row-gap: 13px; font-size: 9px; }
       .section { padding-block: 55px; }
       .section-head { align-items: flex-start; flex-direction: column; margin-bottom: 22px; }
@@ -718,49 +722,41 @@
     .hero > div:first-child { position: relative; z-index: 1; }
     .hero h1 em { color: #a6811e; }
     .hero-art {
-      min-height: 420px;
-      height: min(45vw, 570px);
-      border: 1px solid #d4af3770;
-      border-radius: 18px;
-      background:
-        radial-gradient(ellipse at 52% 42%, #ffffff99 0, transparent 58%),
-        linear-gradient(135deg, #f8f1dbd9, #e7d59faa 54%, #fffaf0e6);
-      box-shadow: inset 0 1px 0 #ffffffbd, 0 18px 48px #755b241c;
-    }
-    .hero-art::before {
-      top: 9%;
-      right: 9%;
-      width: 68%;
-      height: auto;
-      aspect-ratio: 1;
-      background: radial-gradient(circle at 34% 30%, #fffde0d9 0, #f0dfab99 57%, #d4af3726 100%);
-      box-shadow: 0 20px 60px #80651f20;
-    }
-    .hero-art::after { height: 28%; background: linear-gradient(0deg, #d4af371c, transparent); }
-    .hero-scene { z-index: 1; }
-    .phone {
-      border-color: #171717;
-      background: linear-gradient(145deg, #f8e394, #d4af37 55%, #a98526);
-      box-shadow: inset 0 0 0 1px #ffffff80, 0 0 0 2px #d4af37, 23px 26px 45px #4e402d4a;
-    }
-    .phone::before { border-color: #ffffffa6; }
-    .case {
-      border-color: #d4af37;
+      min-height: 0;
+      height: clamp(280px, 31vw, 350px);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      overflow: visible;
+      border: 0;
+      border-radius: 0;
       background: transparent;
-      backdrop-filter: blur(1.5px);
-      box-shadow: 17px 18px 30px #4e402d30;
+      box-shadow: none;
+      animation: none;
     }
-    .case::before { background: #ffffff50; border: 2px solid #d4af37b3; box-shadow: inset 0 0 0 2px #ffffff80; }
+    .hero-art::before, .hero-art::after { display: none; }
+    .hero-art:hover { box-shadow: none; }
+    .hero-product {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 14px #332b1930);
+    }
+    .hero-product--case { transform: rotate(-4deg) scale(.96); }
+    .hero-product--charger { transform: translateY(2%) scale(.98); }
+    .hero-product--cable { transform: rotate(3deg) scale(.96); }
+    .hero-category-link:hover { transform: translateY(-2px); background: #d4af37; color: #111; box-shadow: 0 5px 13px #d4af3730; }
     @media (max-width: 760px) {
-      .hero-art { min-height: 290px; height: 75vw; max-height: 390px; }
-      .hero-scene { transform: translateX(-18px); }
+      .hero-art { width: calc(100% + 40px); height: 260px; margin-inline: -20px; }
+      .hero-product--case { transform: rotate(-3deg) scale(.9); }
+      .hero-product--charger { transform: scale(.92); }
+      .hero-product--cable { transform: rotate(2deg) scale(.9); }
     }
     @media (max-width: 480px) {
-      .hero-art { min-height: 360px; height: 88vw; max-height: 390px; }
-      .hero-scene { transform: translateX(-18px) scale(.8); }
-    }
-    @media (max-width: 350px) {
-      .hero-scene { transform: translateX(-18px) scale(.76); }
+      .hero-art { height: 240px; }
     }
   </style>
 </head>
@@ -800,11 +796,17 @@
         <div class="actions">
           <a class="button" href="#shop"><span data-i18n="heroCta">Shop Accessories Now</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
         </div>
+        <nav class="hero-category-links" aria-label="Shop by category" data-i18n-aria-label="heroCategoriesLabel">
+          <a class="hero-category-link" href="#shop" data-filter-link="cases" data-i18n="heroCatCases">Capas</a>
+          <a class="hero-category-link" href="#shop" data-filter-link="chargers" data-i18n="heroCatChargers">Carregadores</a>
+          <a class="hero-category-link" href="#shop" data-filter-link="cables" data-i18n="heroCatCables">Cabos</a>
+          <a class="hero-category-link" href="#shop" data-filter-link="screen-protectors" data-i18n="heroCatScreen">Películas</a>
+        </nav>
       </div>
-      <div class="hero-art" role="img" aria-label="Illustration of a phone and protective case">
-        <div class="hero-scene"><div class="phone"><span class="phone-lens"></span></div><div class="case"></div></div>
-        <span class="hero-art-label" data-i18n="heroArtLabel">Made for everyday.</span>
-        <span class="hero-sticker"><span data-i18n="heroSticker">GOOD TECH<br>GOOD FEELING</span></span>
+      <div class="hero-art">
+        <img class="hero-product hero-product--case" src="./assets/hero-case-ready.png" width="325" height="624" alt="Rixus burgundy phone case" fetchpriority="high" decoding="async">
+        <img class="hero-product hero-product--charger" src="./assets/hero-charger-final.png" width="369" height="513" alt="Rixus magnetic wireless charger" fetchpriority="high" decoding="async">
+        <img class="hero-product hero-product--cable" src="./assets/hero-cable-ready.png" width="276" height="607" alt="Rixus woven USB-C cable" fetchpriority="high" decoding="async">
       </div>
     </section>
 
@@ -969,7 +971,7 @@
     const translations = {
       en: {
         announcement: "Thoughtful accessories for your everyday", cartTitle: "Your cart", cartEmpty: "Your cart is empty.", cartTotal: "Total:", cartQuantity: "Quantity", cartCheckout: "Checkout via IfThenPay", cartClose: "Close cart", cartOpen: "Open cart", cartRemove: "Remove item", navShop: "Shop", navCategories: "Categories", navOurApproach: "Our approach", navGuides: "Guides", navCart: "Cart",
-        heroEyebrow: "Thoughtful accessories for your phone", heroTitle: "Everything your phone", heroEm: "needs.", heroCopy: "A better everyday starts with the little things. Discover considered cases, dependable charging and clever accessories made to keep up.", heroCta: "Shop Accessories Now", heroArtLabel: "Made for everyday.", heroSticker: "GOOD FOR<br>EVERY DAY",
+        heroEyebrow: "Thoughtful accessories for your phone", heroTitle: "Everything your phone", heroEm: "needs.", heroCopy: "A better everyday starts with the little things. Discover considered cases, dependable charging and clever accessories made to keep up.", heroCta: "Shop Accessories Now", heroCategoriesLabel: "Shop by category", heroCatCases: "Cases", heroCatChargers: "Chargers", heroCatCables: "Cables", heroCatScreen: "Screen protectors",
         trustDelivery: "Delivery across Portugal", trustQuality: "Picked for quality", trustHelp: "Here if you need us", trustSecure: "Secure checkout coming soon",
         categoriesEyebrow: "The good stuff", categoriesTitle: "Shop by category", categoriesCopy: "Small upgrades, big everyday difference. Find the right companion for your phone.", catCases: "Phone cases", catChargers: "Chargers", catCables: "Cables", catScreen: "Screen protectors", catEarbuds: "Earbuds", catPower: "Power banks", countCases: "2 picks", countChargers: "3 picks", countCables: "1 pick", countScreen: "1 pick", countEarbuds: "1 pick", countPower: "1 pick",
         shopEyebrow: "A few everyday favourites", shopTitle: "Good things, picked for you", shopCopy: "Just the useful things. Thoughtfully chosen for the way you use your phone.", filterAll: "All accessories", tagPopular: "Everyday essential", tagOnTheGo: "On the go", tagScreen: "Screen care", tagCase: "A little extra protection", modelLabel: "Model", productCta: "Add to Cart", productsNote: "Product imagery is illustrative. Final supplier photography and confirmed model codes will be added before launch.",
@@ -980,7 +982,7 @@
       },
       pt: {
         announcement: "Acessórios pensados para o seu dia a dia", cartTitle: "O seu carrinho", cartEmpty: "O carrinho está vazio.", cartTotal: "Total:", cartQuantity: "Quantidade", cartCheckout: "Finalizar compra via IfThenPay", cartClose: "Fechar carrinho", cartOpen: "Abrir carrinho", cartRemove: "Remover artigo", navShop: "Loja", navCategories: "Categorias", navOurApproach: "A nossa abordagem", navGuides: "Guias", navCart: "Carrinho",
-        heroEyebrow: "Acessórios pensados para o seu telemóvel", heroTitle: "Tudo o que o seu telemóvel", heroEm: "precisa.", heroCopy: "Um dia a dia melhor começa nas pequenas coisas. Descubra capas bem pensadas, carregadores fiáveis e acessórios práticos que acompanham o seu ritmo.", heroCta: "Comprar acessórios agora", heroArtLabel: "Feito para todos os dias.", heroSticker: "BOM PARA<br>TODOS OS DIAS",
+        heroEyebrow: "Acessórios pensados para o seu telemóvel", heroTitle: "Tudo o que o seu telemóvel", heroEm: "precisa.", heroCopy: "Um dia a dia melhor começa nas pequenas coisas. Descubra capas bem pensadas, carregadores fiáveis e acessórios práticos que acompanham o seu ritmo.", heroCta: "Comprar acessórios agora", heroCategoriesLabel: "Comprar por categoria", heroCatCases: "Capas", heroCatChargers: "Carregadores", heroCatCables: "Cabos", heroCatScreen: "Películas",
         trustDelivery: "Entregas em Portugal", trustQuality: "Qualidade selecionada", trustHelp: "Conte connosco", trustSecure: "Pagamento seguro em breve",
         categoriesEyebrow: "Essenciais do dia a dia", categoriesTitle: "Comprar por categoria", categoriesCopy: "Pequenas melhorias que fazem a diferença. Encontre o acessório ideal para o seu telemóvel.", catCases: "Capas para telemóvel", catChargers: "Carregadores", catCables: "Cabos", catScreen: "Películas protetoras", catEarbuds: "Auriculares", catPower: "Baterias externas", countCases: "2 opções", countChargers: "3 opções", countCables: "1 opção", countScreen: "1 opção", countEarbuds: "1 opção", countPower: "1 opção",
         shopEyebrow: "Favoritos para todos os dias", shopTitle: "Boas escolhas, para si", shopCopy: "Só o que é útil. Acessórios escolhidos a pensar na forma como usa o seu telemóvel.", filterAll: "Todos os acessórios", tagPopular: "Essencial do dia a dia", tagOnTheGo: "Sempre consigo", tagScreen: "Proteção do ecrã", tagCase: "Proteção extra", modelLabel: "Modelo", productCta: "Adicionar ao carrinho", productsNote: "As imagens são ilustrativas. As fotografias e referências definitivas do fornecedor serão adicionadas antes do lançamento.",
