@@ -43,8 +43,8 @@
     .announcement { background: var(--green); color: #fff; text-align: center; padding: 9px 16px; font-size: 11px; letter-spacing: .11em; text-transform: uppercase; }
     .header { position: sticky; top: 0; z-index: 20; background: rgba(248,248,245,.94); border-bottom: 1px solid rgba(32,35,31,.08); backdrop-filter: blur(14px); }
     .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { flex: 0 0 auto; display: inline-flex; align-items: center; width: clamp(130px, 15.5vw, 195px); height: 64px; overflow: hidden; line-height: 1; }
-    .brand img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 44%; }
+    .brand { flex: 0 0 auto; display: inline-flex; align-items: center; width: clamp(130px, 15.5vw, 195px); height: 64px; overflow: hidden; line-height: 1; transition: transform .22s ease; }
+    .brand img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 44%; transition: transform .22s ease, filter .22s ease; }
     .nav-links { display: flex; align-items: center; gap: clamp(17px, 3vw, 37px); color: #4c5049; font-size: 12px; }
     .nav-links a:hover, .nav-links button:hover, .footer a:hover { color: var(--green); }
     .nav-end { display: flex; align-items: center; gap: 12px; }
@@ -320,11 +320,10 @@
     .product-tag { transition: background .2s ease; }
     .filter, .bag-link, .lang button, .menu-toggle { transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease; }
     .text-link span:last-child, .product-buy span:last-child { display: inline-block; transition: transform .2s ease; }
-    .brand-mark { transition: transform .24s ease, box-shadow .24s ease; }
     .hero-art { transition: box-shadow .3s ease; }
     .phone, .case { transition: transform .4s cubic-bezier(.2,.7,.2,1); }
     .whatsapp { transition: transform .22s ease, box-shadow .22s ease; }
-    .nav-links a:focus-visible, .button:focus-visible, .text-link:focus-visible,
+    .brand:focus-visible, .nav-links a:focus-visible, .button:focus-visible, .text-link:focus-visible,
     .category:focus-visible, .product-buy:focus-visible, .filter:focus-visible,
     .cart-close:focus-visible, .cart-remove:focus-visible, .footer a:focus-visible, .bag-link:focus-visible,
     .lang button:focus-visible, .menu-toggle:focus-visible, .whatsapp:focus-visible {
@@ -334,7 +333,8 @@
     }
     @media (hover: hover) and (pointer: fine) {
       .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
-      .brand:hover .brand-mark { transform: rotate(-12deg) scale(1.12); box-shadow: 0 3px 12px #d4af3766; }
+      .brand:hover { transform: translateY(-2px); }
+      .brand:hover img { transform: scale(1.025); filter: drop-shadow(0 3px 5px #d4af3770); }
       .bag-link:hover { color: var(--green); }
       .button:hover { transform: translateY(-3px); box-shadow: 0 7px 18px #0f0f0f20; }
       .button:hover svg { transform: translateX(3px); }
@@ -360,11 +360,11 @@
     @media (prefers-reduced-motion: reduce) {
       .nav-links a::after, .product, .product-image svg, .category, .guide, .review-card,
       .category-art, .guide-icon, .product-tag, .filter, .bag-link, .lang button,
-      .menu-toggle, .brand-mark, .hero-art, .phone, .case, .whatsapp,
+      .menu-toggle, .brand, .brand img, .hero-art, .phone, .case, .whatsapp,
       .text-link span:last-child, .product-buy span:last-child {
         transition-duration: .01ms !important;
       }
-      .brand:hover .brand-mark, .button:hover, .hero-art:hover .phone,
+      .brand:hover, .brand:hover img, .button:hover, .hero-art:hover .phone,
       .hero-art:hover .case, .hero-art:hover .hero-sticker, .category:hover, .product:hover, .guide:hover,
       .review-card:hover, .whatsapp:hover { transform: none; }
     }
@@ -697,6 +697,66 @@
     @media (hover: hover) and (pointer: fine) {
       .product-buy:hover { border-color: #292929; background: #292929; color: #fff; }
     }
+    .hero { position: relative; isolation: isolate; }
+    .hero::before {
+      position: absolute;
+      z-index: -1;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      box-shadow: 0 0 0 100vmax #fffaf0;
+      clip-path: inset(0 -100vmax);
+      background:
+        radial-gradient(ellipse at 9% 110%, transparent 0 42%, #d4af3718 42.2% 42.45%, transparent 42.7% 50%, #d4af3712 50.2% 50.4%, transparent 50.7%),
+        radial-gradient(circle at 72% 18%, #d4af3780 0 1px, transparent 2px),
+        radial-gradient(circle at 29% 72%, #d4af3766 0 1px, transparent 2px),
+        radial-gradient(ellipse at 88% 18%, #f2dfaa80 0, transparent 42%),
+        linear-gradient(112deg, #fffaf0 0%, #f8f2e3 50%, #fffaf0 100%);
+      content: "";
+    }
+    .hero > div:first-child { position: relative; z-index: 1; }
+    .hero h1 em { color: #a6811e; }
+    .hero-art {
+      min-height: 420px;
+      height: min(45vw, 570px);
+      border: 1px solid #d4af3770;
+      border-radius: 18px;
+      background:
+        radial-gradient(ellipse at 52% 42%, #ffffff99 0, transparent 58%),
+        linear-gradient(135deg, #f8f1dbd9, #e7d59faa 54%, #fffaf0e6);
+      box-shadow: inset 0 1px 0 #ffffffbd, 0 18px 48px #755b241c;
+    }
+    .hero-art::before {
+      top: 9%;
+      right: 9%;
+      width: 68%;
+      height: auto;
+      aspect-ratio: 1;
+      background: radial-gradient(circle at 34% 30%, #fffde0d9 0, #f0dfab99 57%, #d4af3726 100%);
+      box-shadow: 0 20px 60px #80651f20;
+    }
+    .hero-art::after { height: 28%; background: linear-gradient(0deg, #d4af371c, transparent); }
+    .hero-scene { z-index: 1; }
+    .phone {
+      border-color: #171717;
+      background: linear-gradient(145deg, #f8e394, #d4af37 55%, #a98526);
+      box-shadow: inset 0 0 0 1px #ffffff80, 0 0 0 2px #d4af37, 23px 26px 45px #4e402d4a;
+    }
+    .phone::before { border-color: #ffffffa6; }
+    .case {
+      border-color: #d4af37;
+      background: transparent;
+      backdrop-filter: blur(1.5px);
+      box-shadow: 17px 18px 30px #4e402d30;
+    }
+    .case::before { background: #ffffff50; border: 2px solid #d4af37b3; box-shadow: inset 0 0 0 2px #ffffff80; }
+    @media (max-width: 760px) {
+      .hero-art { min-height: 290px; height: 75vw; max-height: 390px; }
+    }
+    @media (max-width: 480px) {
+      .hero-art { min-height: 360px; height: 88vw; max-height: 390px; }
+    }
   </style>
 </head>
 <body>
@@ -905,7 +965,7 @@
     const translations = {
       en: {
         announcement: "Thoughtful accessories for your everyday", cartTitle: "Your cart", cartEmpty: "Your cart is empty.", cartTotal: "Total:", cartQuantity: "Quantity", cartCheckout: "Checkout via IfThenPay", cartClose: "Close cart", cartOpen: "Open cart", cartRemove: "Remove item", navShop: "Shop", navCategories: "Categories", navOurApproach: "Our approach", navGuides: "Guides", navCart: "Cart",
-        heroEyebrow: "Good things for your phone", heroTitle: "Everything your phone", heroEm: "needs.", heroCopy: "A better everyday starts with the little things. Discover considered cases, dependable charging and clever accessories made to keep up.", heroCta: "Shop Accessories Now", heroArtLabel: "Made for everyday.", heroSticker: "GOOD TECH<br>GOOD FEELING",
+        heroEyebrow: "Thoughtful accessories for your phone", heroTitle: "Everything your phone", heroEm: "needs.", heroCopy: "A better everyday starts with the little things. Discover considered cases, dependable charging and clever accessories made to keep up.", heroCta: "Shop Accessories Now", heroArtLabel: "Made for everyday.", heroSticker: "GOOD FOR<br>EVERY DAY",
         trustDelivery: "Delivery across Portugal", trustQuality: "Picked for quality", trustHelp: "Here if you need us", trustSecure: "Secure checkout coming soon",
         categoriesEyebrow: "The good stuff", categoriesTitle: "Shop by category", categoriesCopy: "Small upgrades, big everyday difference. Find the right companion for your phone.", catCases: "Phone cases", catChargers: "Chargers", catCables: "Cables", catScreen: "Screen protectors", catEarbuds: "Earbuds", catPower: "Power banks", countCases: "2 picks", countChargers: "3 picks", countCables: "1 pick", countScreen: "1 pick", countEarbuds: "1 pick", countPower: "1 pick",
         shopEyebrow: "A few everyday favourites", shopTitle: "Good things, picked for you", shopCopy: "Just the useful things. Thoughtfully chosen for the way you use your phone.", filterAll: "All accessories", tagPopular: "Everyday essential", tagOnTheGo: "On the go", tagScreen: "Screen care", tagCase: "A little extra protection", modelLabel: "Model", productCta: "Add to Cart", productsNote: "Product imagery is illustrative. Final supplier photography and confirmed model codes will be added before launch.",
@@ -916,7 +976,7 @@
       },
       pt: {
         announcement: "Acessórios pensados para o seu dia a dia", cartTitle: "O seu carrinho", cartEmpty: "O carrinho está vazio.", cartTotal: "Total:", cartQuantity: "Quantidade", cartCheckout: "Finalizar compra via IfThenPay", cartClose: "Fechar carrinho", cartOpen: "Abrir carrinho", cartRemove: "Remover artigo", navShop: "Loja", navCategories: "Categorias", navOurApproach: "A nossa abordagem", navGuides: "Guias", navCart: "Carrinho",
-        heroEyebrow: "O melhor para o seu telemóvel", heroTitle: "Tudo o que o seu telemóvel", heroEm: "precisa.", heroCopy: "Um dia a dia melhor começa nas pequenas coisas. Descubra capas bem pensadas, carregadores fiáveis e acessórios práticos que acompanham o seu ritmo.", heroCta: "Comprar acessórios agora", heroArtLabel: "Feito para todos os dias.", heroSticker: "TECNOLOGIA<br>QUE FAZ BEM",
+        heroEyebrow: "Acessórios pensados para o seu telemóvel", heroTitle: "Tudo o que o seu telemóvel", heroEm: "precisa.", heroCopy: "Um dia a dia melhor começa nas pequenas coisas. Descubra capas bem pensadas, carregadores fiáveis e acessórios práticos que acompanham o seu ritmo.", heroCta: "Comprar acessórios agora", heroArtLabel: "Feito para todos os dias.", heroSticker: "BOM PARA<br>TODOS OS DIAS",
         trustDelivery: "Entregas em Portugal", trustQuality: "Qualidade selecionada", trustHelp: "Conte connosco", trustSecure: "Pagamento seguro em breve",
         categoriesEyebrow: "Essenciais do dia a dia", categoriesTitle: "Comprar por categoria", categoriesCopy: "Pequenas melhorias que fazem a diferença. Encontre o acessório ideal para o seu telemóvel.", catCases: "Capas para telemóvel", catChargers: "Carregadores", catCables: "Cabos", catScreen: "Películas protetoras", catEarbuds: "Auriculares", catPower: "Baterias externas", countCases: "2 opções", countChargers: "3 opções", countCables: "1 opção", countScreen: "1 opção", countEarbuds: "1 opção", countPower: "1 opção",
         shopEyebrow: "Favoritos para todos os dias", shopTitle: "Boas escolhas, para si", shopCopy: "Só o que é útil. Acessórios escolhidos a pensar na forma como usa o seu telemóvel.", filterAll: "Todos os acessórios", tagPopular: "Essencial do dia a dia", tagOnTheGo: "Sempre consigo", tagScreen: "Proteção do ecrã", tagCase: "Proteção extra", modelLabel: "Modelo", productCta: "Adicionar ao carrinho", productsNote: "As imagens são ilustrativas. As fotografias e referências definitivas do fornecedor serão adicionadas antes do lançamento.",
