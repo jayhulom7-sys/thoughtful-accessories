@@ -189,6 +189,7 @@
     .footer h3 { margin-bottom: 12px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
     .footer-links { display: grid; gap: 9px; color: #60665e; font-size: 10px; }
     .footer-bottom { display: flex; justify-content: space-between; gap: 15px; border-top: 1px solid #dedfd8; padding-top: 17px; color: var(--muted); font-size: 9px; }
+    .footer-admin { color: #888b84; font-size: 9px; }
     .whatsapp { position: fixed; right: 17px; bottom: 17px; z-index: 30; width: 55px; height: 55px; display: grid; place-items: center; border: 3px solid white; border-radius: 50%; background: #25d366; color: white; box-shadow: 0 4px 18px #172b1b38; transition: transform .18s ease; }
     .whatsapp:hover { transform: scale(1.06); }
     .whatsapp svg { width: 27px; height: 27px; }
@@ -845,7 +846,6 @@
     .product-photo { position: relative; z-index: 1; width: 86%; height: 86%; object-fit: contain; }
     .product-photo[hidden] { display: none; }
     .product-placeholder { color: #73776f; font-size: 10px; }
-    .footer-admin { display: inline-flex; margin-top: 12px; color: #0f0f0f; font-size: 10px; font-weight: 700; }
     @media (max-width: 760px) {
       .phone-selector { width: 100%; max-width: 360px; }
       .price-template strong { font-size: 19px; }
@@ -1043,11 +1043,11 @@
     <div class="wrap">
       <div class="footer-main">
         <div class="footer-brand"><a class="brand" href="#" aria-label="Tudo para Telemóvel home"><span class="brand-wordmark">Tudo para Telemóvel<span class="brand-dot" aria-hidden="true">.</span></span></a><p data-i18n="footerBrand">Acessórios para o telemóvel que já adora.</p></div>
-        <div><h3 data-i18n="footerExplore">Explore</h3><div class="footer-links"><a href="#shop" data-i18n="navShop">Shop</a><a href="#categories" data-i18n="navCategories">Categories</a><a href="#guides" data-i18n="navGuides">Guides</a><a href="./admin/">Admin</a></div></div>
+        <div><h3 data-i18n="footerExplore">Explore</h3><div class="footer-links"><a href="#shop" data-i18n="navShop">Shop</a><a href="#categories" data-i18n="navCategories">Categories</a><a href="#guides" data-i18n="navGuides">Guides</a></div></div>
         <div><h3 data-i18n="footerContact">Get in touch</h3><div class="footer-links"><a href="tel:+31402025596">+31 (0)40 202 5596</a><a href="mailto:info@4phones.eu">info@4phones.eu</a></div></div>
         <div><h3 data-i18n="footerHours">We're here for you</h3><div class="footer-links"><span data-i18n="hours">Monday to Friday</span><span>9:00–18:00</span><a href="https://wa.me/31402025596" target="_blank" rel="noopener noreferrer" data-i18n="footerWhatsapp">Chat on WhatsApp ↗</a></div></div>
       </div>
-      <div class="footer-bottom"><span>© <span id="year">2026</span> Tudo para Telemóvel. <span data-i18n="rights">All rights reserved.</span></span><span data-i18n="footerPayment">Secure payment options coming soon · IfThenPay</span></div>
+      <div class="footer-bottom"><span>© <span id="year">2026</span> Tudo para Telemóvel. <span data-i18n="rights">All rights reserved.</span></span><span data-i18n="footerPayment">Secure payment options coming soon · IfThenPay</span><a class="footer-admin" href="./admin/">Admin</a></div>
     </div>
   </footer>
 
