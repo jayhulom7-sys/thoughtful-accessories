@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <title>Admin | Tudo para Telemóvel</title>
+  <style>
+    :root { color-scheme: light; --ink: #0f0f0f; --muted: #6b6b6b; --line: #dedede; --paper: #f7f6f1; --gold: #d4af37; --heading: "Montserrat", sans-serif; --body: "Inter", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; padding: 12px max(20px, calc((100% - 1120px) / 2)); background: #fff; border-bottom: 1px solid var(--line); }
+    .brand { font: 700 16px var(--heading); letter-spacing: -.04em; white-space: nowrap; }
+    .brand span { color: var(--gold); }
+    .back-link { color: var(--muted); font-size: 12px; }
+    main { width: min(1120px, calc(100% - 32px)); margin: 34px auto 70px; }
+    h1, h2, h3 { font-family: var(--heading); }
+    h1 { margin: 0 0 8px; font-size: clamp(27px, 5vw, 38px); letter-spacing: -.04em; }
+    h2 { margin: 0; font-size: 22px; }
+    .intro { margin: 0 0 22px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .status { margin: 0 0 20px; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: #fff; color: #333; font-size: 12px; line-height: 1.5; }
+    .status[data-kind="error"] { border-color: #b42318; color: #8f1d16; }
+    .status[data-kind="success"] { border-color: #20804a; color: #17653a; }
+    .panel { border: 1px solid var(--line); border-radius: 14px; padding: clamp(18px, 4vw, 28px); background: #fff; box-shadow: 0 8px 26px #0f0f0f08; }
+    .auth-panel { width: min(440px, 100%); margin: 0 auto; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .field { display: grid; align-content: start; gap: 7px; min-width: 0; }
+    .field-wide { grid-column: 1 / -1; }
+    label, legend { color: var(--ink); font-family: var(--heading); font-size: 11px; font-weight: 700; }
+    input, select { width: 100%; min-height: 44px; border: 1px solid #999; border-radius: 8px; padding: 10px 12px; background: #fff; color: var(--ink); font-size: 13px; }
+    input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    input[type="checkbox"] { width: 18px; min-height: 18px; accent-color: var(--ink); }
+    input[type="file"] { padding: 8px; }
+    .checkbox-field { display: flex; align-items: center; gap: 9px; }
+    .hint { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
+    .button { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--ink); border-radius: 999px; padding: 0 18px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .button:hover { background: #292929; }
+    .button-secondary { background: #fff; color: var(--ink); }
+    .button-secondary:hover { background: #f3f3f3; }
+    .button:disabled { cursor: wait; opacity: .6; }
+    .dashboard-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 24px 0 16px; }
+    .product-list { display: grid; gap: 10px; }
+    .product-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: #fff; }
+    .product-row h3 { margin: 0 0 5px; font-size: 13px; }
+    .product-row p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .sale-preview { display: inline-flex; align-items: center; border-radius: 999px; padding: 4px 8px; background: var(--gold); color: var(--ink); font-size: 10px; font-weight: 700; }
+    .editor { margin-top: 18px; }
+    .editor h2 { margin-bottom: 20px; }
+    .price-summary { grid-column: 1 / -1; min-height: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; }
+    .photo-preview { width: 96px; height: 96px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: #fff; }
+    .photo-preview img { width: 100%; height: 100%; object-fit: contain; }
+    [hidden] { display: none !important; }
+    @media (max-width: 600px) {
+      header { min-height: 62px; padding-inline: 16px; }
+      main { margin-top: 22px; }
+      .form-grid { grid-template-columns: 1fr; gap: 14px; }
+      .field-wide, .price-summary { grid-column: auto; }
+      .dashboard-head { align-items: flex-start; flex-direction: column; }
+      .dashboard-head .actions { margin-top: 0; }
+      .product-row { grid-template-columns: minmax(0, 1fr); }
+      .product-row .button { justify-self: start; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Tudo para Telemóvel<span>.</span></a>
+    <a class="back-link" href="/">Voltar à loja</a>
+  </header>
+  <main>
+    <section class="auth-panel" id="auth-panel">
+      <h1>Admin</h1>
+      <p class="intro">Gestão de produtos, fotografias e preços para a equipa de marketing.</p>
+      <p class="status" id="admin-status" role="status" aria-live="polite">A ligar ao serviço seguro…</p>
+      <form class="panel" id="login-form" hidden>
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input id="login-email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field" style="margin-top:14px">
+          <label for="login-password">Palavra-passe</label>
+          <input id="login-password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="actions">
+          <button class="button" type="submit">Entrar</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="dashboard-head">
+        <div>
+          <h1>Produtos e preços</h1>
+          <p class="intro">Adicione artigos, altere preços e carregue fotografias.</p>
+        </div>
+        <div class="actions">
+          <button class="button" id="add-product" type="button">Adicionar produto</button>
+          <button class="button button-secondary" id="sign-out" type="button">Terminar sessão</button>
+        </div>
+      </div>
+      <p class="status" id="dashboard-status" role="status" aria-live="polite" hidden></p>
+      <div class="product-list" id="product-list"></div>
+      <section class="panel editor" id="product-editor" hidden>
+        <h2 id="editor-title">Novo produto</h2>
+        <form id="product-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="product-id">ID do produto</label>
+              <input id="product-id" pattern="[a-z0-9]+(-[a-z0-9]+)*" maxlength="80" required>
+              <p class="hint">Use letras minúsculas, números e hífenes; não pode repetir.</p>
+            </div>
+            <div class="field">
+              <label for="product-category">Categoria</label>
+              <select id="product-category" required>
+                <option value="cases">Capas</option>
+                <option value="chargers">Carregadores</option>
+                <option value="cables">Cabos</option>
+                <option value="screen-protectors">Películas</option>
+                <option value="earbuds">Auriculares</option>
+                <option value="power-banks">Baterias externas</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="product-name-pt">Nome em português</label>
+              <input id="product-name-pt" maxlength="160" required>
+            </div>
+            <div class="field">
+              <label for="product-name-en">Name in English</label>
+              <input id="product-name-en" maxlength="160" required>
+            </div>
+            <div class="field">
+              <label for="product-model">Referência do fornecedor</label>
+              <input id="product-model" maxlength="80" required>
+            </div>
+            <div class="field">
+              <label for="product-compatibility">Compatibilidade</label>
+              <input id="product-compatibility" placeholder="iPhone 16 Pro, iPhone 16">
+              <p class="hint">Separe os modelos por vírgulas. Deixe vazio se não se aplicar.</p>
+            </div>
+            <div class="field">
+              <label for="regular-price">Preço normal (€)</label>
+              <input id="regular-price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Deixe vazio para não definir">
+            </div>
+            <div class="field">
+              <label for="sale-price">Preço promocional (€)</label>
+              <input id="sale-price" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Deixe vazio para não definir">
+            </div>
+            <div class="price-summary" id="price-summary" aria-live="polite"></div>
+            <div class="field field-wide">
+              <label for="product-photo">Fotografia do produto</label>
+              <input id="product-photo" type="file" accept="image/png,image/jpeg,image/webp">
+              <p class="hint">PNG, JPEG ou WebP; máximo 5 MB. Selecione outra fotografia para substituir a atual.</p>
+              <div class="photo-preview" id="photo-preview" hidden><img alt="Pré-visualização da fotografia"></div>
+            </div>
+            <div class="field">
+              <label for="product-order">Ordem na loja</label>
+              <input id="product-order" type="number" min="0" step="1" value="10" required>
+            </div>
+            <label class="checkbox-field">
+              <input id="product-active" type="checkbox" checked>
+              Produto visível na loja
+            </label>
+          </div>
+          <div class="actions">
+            <button class="button" id="save-product" type="submit">Guardar produto</button>
+            <button class="button button-secondary" id="cancel-edit" type="button">Cancelar</button>
+          </div>
+        </form>
+      </section>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const statusMessage = document.getElementById("admin-status");
+    const dashboardStatus = document.getElementById("dashboard-status");
+    const loginForm = document.getElementById("login-form");
+    const dashboard = document.getElementById("dashboard");
+    const productList = document.getElementById("product-list");
+    const editor = document.getElementById("product-editor");
+    const productForm = document.getElementById("product-form");
+    const regularInput = document.getElementById("regular-price");
+    const saleInput = document.getElementById("sale-price");
+    const photoInput = document.getElementById("product-photo");
+    const photoPreview = document.getElementById("photo-preview");
+    let supabaseClient;
+    let products = [];
+    let editingId = null;
+    let currentPhotoUrl = null;
+    let previewObjectUrl = null;
+
+    function showStatus(element, message, kind) {
+      element.textContent = message;
+      element.dataset.kind = kind || "";
+      element.hidden = false;
+    }
+
+    function showCurrency(value) {
+      return new Intl.NumberFormat("pt-PT", { style: "currency", currency: "EUR" }).format(value);
+    }
+
+    function updatePricePreview() {
+      const regular = regularInput.value === "" ? null : Number(regularInput.value);
+      const sale = saleInput.value === "" ? null : Number(saleInput.value);
+      const summary = document.getElementById("price-summary");
+      summary.replaceChildren();
+
+      if (sale !== null && (regular === null || sale > regular)) {
+        summary.textContent = "O preço promocional tem de ser inferior ou igual ao preço normal.";
+        summary.style.color = "#8f1d16";
+        return;
+      }
+
+      summary.style.color = "";
+      if (regular !== null && sale !== null && sale < regular && regular > 0) {
+        const discount = document.createElement("span");
+        discount.className = "sale-preview";
+        discount.textContent = "-" + Math.round((regular - sale) / regular * 100) + "%";
+        const saving = document.createElement("span");
+        saving.textContent = "Poupe " + showCurrency(regular - sale);
+        summary.append(discount, saving);
+      } else if (regular !== null) {
+        summary.textContent = "Preço final: " + showCurrency(sale !== null ? sale : regular);
+      } else {
+        summary.textContent = "Preencha os preços para ver o cálculo da promoção.";
+      }
+    }
+
+    function resetPhotoPreview() {
+      if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+      previewObjectUrl = null;
+      photoPreview.hidden = true;
+      photoPreview.querySelector("img").removeAttribute("src");
+    }
+
+    function showPhotoPreview(file) {
+      if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+      const image = photoPreview.querySelector("img");
+      previewObjectUrl = file ? URL.createObjectURL(file) : null;
+      const source = previewObjectUrl || currentPhotoUrl;
+      if (source) {
+        image.src = source;
+        photoPreview.hidden = false;
+      } else {
+        image.removeAttribute("src");
+        photoPreview.hidden = true;
+      }
+    }
+
+    function renderProducts() {
+      productList.replaceChildren();
+      products.forEach((product) => {
+        const row = document.createElement("article");
+        row.className = "product-row";
+        const details = document.createElement("div");
+        const title = document.createElement("h3");
+        title.textContent = product.name_pt;
+        const model = document.createElement("p");
+        model.textContent = product.model_number + " · " + product.category + (product.active ? "" : " · oculto");
+        const price = document.createElement("p");
+        if (product.sale_price !== null && product.regular_price !== null && product.sale_price < product.regular_price) {
+          const current = document.createElement("strong");
+          current.textContent = showCurrency(product.sale_price) + " ";
+          const regular = document.createElement("del");
+          regular.textContent = showCurrency(product.regular_price) + " ";
+          const badge = document.createElement("span");
+          badge.className = "sale-preview";
+          badge.textContent = "-" + Math.round((product.regular_price - product.sale_price) / product.regular_price * 100) + "%";
+          price.append(current, regular, badge);
+        } else if (product.regular_price !== null) {
+          price.textContent = showCurrency(product.regular_price);
+        } else {
+          price.textContent = "Preço por definir";
+        }
+        details.append(title, model, price);
+        const edit = document.createElement("button");
+        edit.className = "button button-secondary";
+        edit.type = "button";
+        edit.dataset.editProduct = product.id;
+        edit.textContent = "Editar";
+        row.append(details, edit);
+        productList.append(row);
+      });
+    }
+
+    async function refreshProducts() {
+      const result = await supabaseClient.from("products")
+        .select("id,name_en,name_pt,category,model_number,compatible_models,image_url,regular_price,sale_price,sort_order,active")
+        .order("sort_order", { ascending: true })
+        .order("id", { ascending: true });
+      if (result.error) throw result.error;
+      products = result.data;
+      renderProducts();
+    }
+
+    async function authorizeUser(user) {
+      const result = await supabaseClient.from("admin_users")
+        .select("user_id")
+        .eq("user_id", user.id)
+        .maybeSingle();
+      if (result.error) throw result.error;
+      if (!result.data) {
+        const signOut = await supabaseClient.auth.signOut();
+        if (signOut.error) throw signOut.error;
+        dashboard.hidden = true;
+        loginForm.hidden = false;
+        showStatus(statusMessage, "Esta conta não está autorizada para gerir produtos.", "error");
+        return;
+      }
+
+      document.getElementById("auth-panel").hidden = true;
+      dashboard.hidden = false;
+      try {
+        await refreshProducts();
+        showStatus(dashboardStatus, "Produtos carregados.", "success");
+      } catch (error) {
+        showStatus(dashboardStatus, error.message || "Não foi possível carregar os produtos.", "error");
+        console.error("Could not load admin products.", error);
+      }
+    }
+
+    function setEditorProduct(product) {
+      editingId = product ? product.id : null;
+      productForm.reset();
+      document.getElementById("editor-title").textContent = product ? "Editar produto" : "Novo produto";
+      document.getElementById("save-product").textContent = product ? "Guardar alterações" : "Guardar produto";
+      document.getElementById("product-id").value = product ? product.id : "";
+      document.getElementById("product-id").readOnly = Boolean(product);
+      document.getElementById("product-category").value = product ? product.category : "cases";
+      document.getElementById("product-name-pt").value = product ? product.name_pt : "";
+      document.getElementById("product-name-en").value = product ? product.name_en : "";
+      document.getElementById("product-model").value = product ? product.model_number : "";
+      document.getElementById("product-compatibility").value = product ? product.compatible_models.join(", ") : "";
+      regularInput.value = product && product.regular_price !== null ? product.regular_price : "";
+      saleInput.value = product && product.sale_price !== null ? product.sale_price : "";
+      document.getElementById("product-order").value = product ? product.sort_order : (products.length + 1) * 10;
+      document.getElementById("product-active").checked = product ? product.active : true;
+      currentPhotoUrl = product ? product.image_url : null;
+      photoInput.value = "";
+      if (currentPhotoUrl) showPhotoPreview(null);
+      else resetPhotoPreview();
+      editor.hidden = false;
+      updatePricePreview();
+      editor.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    async function uploadPhoto(file, productId) {
+      const extensions = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+      if (!extensions[file.type]) throw new Error("Escolha uma imagem PNG, JPEG ou WebP.");
+      if (file.size > 5 * 1024 * 1024) throw new Error("A imagem não pode exceder 5 MB.");
+
+      const path = productId + "/" + Date.now() + "." + extensions[file.type];
+      const upload = await supabaseClient.storage.from("product-images").upload(path, file, {
+        cacheControl: "3600",
+        contentType: file.type,
+        upsert: false
+      });
+      if (upload.error) throw upload.error;
+      const publicUrl = supabaseClient.storage.from("product-images").getPublicUrl(path).data.publicUrl;
+      return { path, publicUrl };
+    }
+
+    productForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const saveButton = document.getElementById("save-product");
+      saveButton.disabled = true;
+      let uploadedPhotoPath = null;
+      try {
+        const id = document.getElementById("product-id").value.trim();
+        const regular = regularInput.value === "" ? null : Number(regularInput.value);
+        const sale = saleInput.value === "" ? null : Number(saleInput.value);
+        if (sale !== null && (regular === null || sale > regular)) {
+          throw new Error("O preço promocional tem de ser inferior ou igual ao preço normal.");
+        }
+
+        let imageUrl = currentPhotoUrl;
+        if (photoInput.files.length) {
+          const upload = await uploadPhoto(photoInput.files[0], id);
+          uploadedPhotoPath = upload.path;
+          imageUrl = upload.publicUrl;
+        }
+
+        const payload = {
+          id,
+          name_pt: document.getElementById("product-name-pt").value.trim(),
+          name_en: document.getElementById("product-name-en").value.trim(),
+          category: document.getElementById("product-category").value,
+          model_number: document.getElementById("product-model").value.trim(),
+          compatible_models: document.getElementById("product-compatibility").value.split(",").map((value) => value.trim()).filter(Boolean),
+          regular_price: regular,
+          sale_price: sale,
+          image_url: imageUrl,
+          sort_order: Number(document.getElementById("product-order").value),
+          active: document.getElementById("product-active").checked
+        };
+        const result = editingId
+          ? await supabaseClient.from("products").update(payload).eq("id", editingId).select("id").single()
+          : await supabaseClient.from("products").insert(payload).select("id").single();
+
+        if (result.error) {
+          if (uploadedPhotoPath) {
+            const cleanup = await supabaseClient.storage.from("product-images").remove([uploadedPhotoPath]);
+            if (cleanup.error) throw new Error(result.error.message + " A limpeza da fotografia falhou: " + cleanup.error.message);
+          }
+          throw result.error;
+        }
+
+        editor.hidden = true;
+        try {
+          await refreshProducts();
+          showStatus(dashboardStatus, "Produto guardado com sucesso.", "success");
+        } catch (error) {
+          showStatus(dashboardStatus, "Produto guardado, mas a lista não foi atualizada: " + error.message, "error");
+          console.error("Product saved but the list could not be refreshed.", error);
+        }
+      } catch (error) {
+        showStatus(dashboardStatus, error.message || "Não foi possível guardar o produto.", "error");
+        console.error("Could not save product.", error);
+      } finally {
+        saveButton.disabled = false;
+      }
+    });
+
+    productList.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      const button = event.target.closest("[data-edit-product]");
+      if (!button) return;
+      const product = products.find((item) => item.id === button.dataset.editProduct);
+      if (product) setEditorProduct(product);
+    });
+
+    document.getElementById("add-product").addEventListener("click", () => setEditorProduct(null));
+    document.getElementById("cancel-edit").addEventListener("click", () => { editor.hidden = true; });
+    document.getElementById("sign-out").addEventListener("click", async () => {
+      try {
+        const result = await supabaseClient.auth.signOut();
+        if (result.error) throw result.error;
+        window.location.reload();
+      } catch (error) {
+        showStatus(dashboardStatus, error.message || "Não foi possível terminar sessão.", "error");
+      }
+    });
+    regularInput.addEventListener("input", updatePricePreview);
+    saleInput.addEventListener("input", updatePricePreview);
+    photoInput.addEventListener("change", () => showPhotoPreview(photoInput.files[0] || null));
+
+    async function initializeAdmin() {
+      const response = await fetch("/api/config", { headers: { Accept: "application/json" } });
+      if (!response.ok) {
+        throw new Error("O painel requer a configuração Supabase no Cloudflare Pages. Consulte supabase/README.md.");
+      }
+      const config = await response.json();
+      if (!window.supabase || !config.supabaseUrl || !config.supabaseAnonKey) {
+        throw new Error("A configuração Supabase está incompleta.");
+      }
+      supabaseClient = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
+
+      const session = await supabaseClient.auth.getSession();
+      if (session.error) throw session.error;
+      if (session.data.session) {
+        await authorizeUser(session.data.session.user);
+      } else {
+        loginForm.hidden = false;
+        showStatus(statusMessage, "Inicie sessão com a conta aprovada da equipa de marketing.", "");
+      }
+    }
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const submitButton = loginForm.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      try {
+        const result = await supabaseClient.auth.signInWithPassword({
+          email: document.getElementById("login-email").value.trim(),
+          password: document.getElementById("login-password").value
+        });
+        if (result.error) throw result.error;
+        await authorizeUser(result.data.user);
+      } catch (error) {
+        showStatus(statusMessage, error.message || "Não foi possível iniciar sessão.", "error");
+        console.error("Could not sign in or authorize admin user.", error);
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+
+    initializeAdmin().catch((error) => {
+      showStatus(statusMessage, error.message || "Não foi possível iniciar o painel.", "error");
+      console.error("Could not initialize admin panel.", error);
+    });
+  </script>
+</body>
+</html>

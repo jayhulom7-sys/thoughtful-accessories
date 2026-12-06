@@ -835,8 +835,19 @@
     .phone-selection-note { margin: 8px 0 0; color: #626262; font-size: 11px; line-height: 1.5; }
     .product-compatibility { margin: 0 0 4px; color: #0f0f0f; font-family: var(--heading); font-size: 10px; font-weight: 700; line-height: 1.35; }
     .model { color: #73776f; font-size: 10px; }
+    .product-info .price-template { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "final discount" "regular regular" "saving saving"; align-items: center; gap: 4px 8px; margin: 4px 0 16px; }
+    .price-template strong { grid-area: final; color: #0f0f0f; font-family: var(--heading); font-size: 22px; font-weight: 700; }
+    .price-template del { grid-area: regular; color: #73776f; font-size: 10px; }
+    .price-template .discount { grid-area: discount; }
+    .price-template .saving { grid-area: saving; color: #0f0f0f; font-size: 10px; }
+    .price-template del[hidden], .price-template .discount[hidden], .price-template .saving[hidden] { display: none; }
+    .product-photo { position: relative; z-index: 1; width: 86%; height: 86%; object-fit: contain; }
+    .product-photo[hidden] { display: none; }
+    .product-placeholder { color: #73776f; font-size: 10px; }
+    .footer-admin { display: inline-flex; margin-top: 12px; color: #0f0f0f; font-size: 10px; font-weight: 700; }
     @media (max-width: 760px) {
       .phone-selector { width: 100%; max-width: 360px; }
+      .price-template strong { font-size: 19px; }
     }
   </style>
 </head>
@@ -942,35 +953,35 @@
           <button class="filter" type="button" data-filter="power-banks" aria-pressed="false" data-i18n="catPower">Power banks</button>
         </div>
         <div class="product-grid">
-          <article class="product" data-category="chargers">
+          <article class="product" data-product-id="wireless-rxwc02" data-category="chargers">
             <div class="product-image"><span class="product-tag" data-i18n="tagPopular">Everyday essential</span><svg viewBox="0 0 180 220" fill="none" aria-hidden="true"><rect x="46" y="50" width="88" height="112" rx="18" fill="#F9F9F5" stroke="#71806E" stroke-width="3"/><path d="M70 50V28m40 22V28" stroke="#71806E" stroke-width="6" stroke-linecap="round"/><circle cx="90" cy="107" r="23" stroke="#B1C4A5" stroke-width="4"/><path d="m91 90-12 21h14l-4 15 15-24H91l4-12Z" fill="#71806E"/></svg></div>
             <div class="product-info"><p class="product-category" data-i18n="catChargers">Chargers</p><h3 data-product-name="wireless">Rixus RXWC02 Magnetic Wireless Charger</h3><p class="model"><span data-i18n="modelLabel">Model</span>: RXWC02</p><div class="price-template" hidden><del></del><span class="discount"></span><strong></strong><span class="saving"></span></div><button class="product-buy" type="button"><span data-i18n="productCta">Discover product</span><span>↗</span></button></div>
           </article>
-          <article class="product" data-category="chargers">
+          <article class="product" data-product-id="car-charger-rxcc01" data-category="chargers">
             <div class="product-image"><svg viewBox="0 0 180 220" fill="none" aria-hidden="true"><rect x="54" y="58" width="72" height="92" rx="15" fill="#F5F5F1" stroke="#69766D" stroke-width="3"/><path d="M75 58V38m30 20V38" stroke="#69766D" stroke-width="5" stroke-linecap="round"/><path d="M76 101h28m-14-14v28" stroke="#A8B5AA" stroke-width="4" stroke-linecap="round"/><path d="M89 151v24m0 0c0 12 19 12 19 0v-9" stroke="#69766D" stroke-width="3" stroke-linecap="round"/><rect x="103" y="160" width="11" height="8" rx="2" fill="#A8B5AA"/></svg></div>
             <div class="product-info"><p class="product-category" data-i18n="catChargers">Chargers</p><h3 data-product-name="carCharger">Rixus RXCC01 Car Charger With Retractable Cable 60W</h3><p class="model"><span data-i18n="modelLabel">Model</span>: RXCC01</p><div class="price-template" hidden><del></del><span class="discount"></span><strong></strong><span class="saving"></span></div><button class="product-buy" type="button"><span data-i18n="productCta">Discover product</span><span>↗</span></button></div>
           </article>
-          <article class="product" data-category="power-banks">
+          <article class="product" data-product-id="power-bank-rxpj01" data-category="power-banks">
             <div class="product-image"><span class="product-tag" data-i18n="tagOnTheGo">On the go</span><svg viewBox="0 0 180 220" fill="none" aria-hidden="true"><rect x="54" y="32" width="72" height="154" rx="17" fill="#E0E7D9" stroke="#68796A" stroke-width="3"/><path d="M80 32v-8h20v8" stroke="#68796A" stroke-width="3"/><circle cx="90" cy="166" r="4" fill="#68796A"/><path d="m97 65-23 42h19l-9 37 31-52H94l3-27Z" fill="#789072"/></svg></div>
             <div class="product-info"><p class="product-category" data-i18n="catPower">Power banks</p><h3 data-product-name="powerSnap">Rixus RXPJ01 PowerSnap</h3><p class="model"><span data-i18n="modelLabel">Model</span>: RXPJ01</p><div class="price-template" hidden><del></del><span class="discount"></span><strong></strong><span class="saving"></span></div><button class="product-buy" type="button"><span data-i18n="productCta">Discover product</span><span>↗</span></button></div>
           </article>
-          <article class="product" data-category="cases">
+          <article class="product" data-product-id="case-90000812889" data-category="cases">
             <div class="product-image"><svg viewBox="0 0 180 220" fill="none" aria-hidden="true"><rect x="47" y="24" width="86" height="172" rx="23" fill="#303A34" stroke="#202723" stroke-width="3"/><rect x="56" y="34" width="48" height="48" rx="15" fill="#414A44"/><circle cx="70" cy="49" r="7" fill="#111713"/><circle cx="91" cy="49" r="7" fill="#111713"/><circle cx="70" cy="69" r="7" fill="#111713"/><path d="M117 102v52" stroke="#647067" stroke-width="4" stroke-linecap="round"/></svg></div>
             <div class="product-info"><p class="product-category" data-i18n="catCases">Phone cases</p><h3 data-product-name="neonCase">Rixus Aero Neon Shield Case with MagSafe · Black</h3><p class="product-compatibility" data-i18n="compatibilityLabel">For iPhone 16 Pro</p><p class="model"><span data-i18n="modelLabel">Model</span>: 90000812889</p><div class="price-template" hidden><del></del><span class="discount"></span><strong></strong><span class="saving"></span></div><button class="product-buy" type="button"><span data-i18n="productCta">Discover product</span><span>↗</span></button></div>
           </article>
-          <article class="product" data-category="screen-protectors">
+          <article class="product" data-product-id="screen-90000812833" data-category="screen-protectors">
             <div class="product-image"><span class="product-tag" data-i18n="tagScreen">Screen care</span><svg viewBox="0 0 180 220" fill="none" aria-hidden="true"><rect x="47" y="28" width="86" height="164" rx="17" fill="#F9FBF7" stroke="#829581" stroke-width="3"/><rect x="56" y="38" width="68" height="143" rx="11" stroke="#BDD0B9" stroke-width="2"/><path d="m71 108 12 12 27-32" stroke="#789072" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M74 25h31" stroke="#C9D7C6" stroke-width="4" stroke-linecap="round"/></svg></div>
             <div class="product-info"><p class="product-category" data-i18n="catScreen">Screen protectors</p><h3 data-product-name="screenGlass">Rixus Clear HD Tempered Glass With Fit Box</h3><p class="product-compatibility" data-i18n="compatibilityLabel">For iPhone 16 Pro</p><p class="model"><span data-i18n="modelLabel">Model</span>: 90000812833</p><div class="price-template" hidden><del></del><span class="discount"></span><strong></strong><span class="saving"></span></div><button class="product-buy" type="button"><span data-i18n="productCta">Discover product</span><span>↗</span></button></div>
           </article>
-          <article class="product" data-category="cables">
+          <article class="product" data-product-id="cable-us70001m" data-category="cables">
             <div class="product-image"><svg viewBox="0 0 180 220" fill="none" aria-hidden="true"><path d="M59 83v29a31 31 0 0 0 62 0V83" stroke="#D27C45" stroke-width="8" stroke-linecap="round"/><path d="M49 60h20v30H49zM111 60h20v30h-20z" fill="#E7E8DE" stroke="#74846E" stroke-width="2"/><path d="M55 60V48m58 12V48" stroke="#74846E" stroke-width="3"/><path d="M61 114c0 23 14 36 29 36s29-13 29-36" stroke="#C37C51" stroke-width="3"/></svg></div>
             <div class="product-info"><p class="product-category" data-i18n="catCables">Cables</p><h3 data-product-name="wovenCable">USB-C To USB-C Woven Cable 100cm 60W</h3><p class="model"><span data-i18n="modelLabel">Model</span>: US70001M</p><div class="price-template" hidden><del></del><span class="discount"></span><strong></strong><span class="saving"></span></div><button class="product-buy" type="button"><span data-i18n="productCta">Discover product</span><span>↗</span></button></div>
           </article>
-          <article class="product" data-category="cases">
+          <article class="product" data-product-id="case-90000812886" data-category="cases">
             <div class="product-image"><span class="product-tag" data-i18n="tagCase">A little extra protection</span><svg viewBox="0 0 180 220" fill="none" aria-hidden="true"><rect x="47" y="24" width="86" height="172" rx="23" fill="#B98976" stroke="#916C5D" stroke-width="3"/><rect x="56" y="34" width="48" height="48" rx="15" fill="#D1A793"/><circle cx="70" cy="49" r="7" fill="#536052"/><circle cx="91" cy="49" r="7" fill="#536052"/><circle cx="70" cy="69" r="7" fill="#536052"/><path d="M117 102v52" stroke="#D5AD9D" stroke-width="4" stroke-linecap="round"/></svg></div>
             <div class="product-info"><p class="product-category" data-i18n="catCases">Phone cases</p><h3 data-product-name="ribbedCase">Rixus Aero Ribbed Shield Case with MagSafe · Burgundy</h3><p class="product-compatibility" data-i18n="compatibilityLabel">For iPhone 16 Pro</p><p class="model"><span data-i18n="modelLabel">Model</span>: 90000812886</p><div class="price-template" hidden><del></del><span class="discount"></span><strong></strong><span class="saving"></span></div><button class="product-buy" type="button"><span data-i18n="productCta">Discover product</span><span>↗</span></button></div>
           </article>
-          <article class="product" data-category="earbuds">
+          <article class="product" data-product-id="earbuds-rxbh63c" data-category="earbuds">
             <div class="product-image"><svg viewBox="0 0 180 220" fill="none" aria-hidden="true"><rect x="53" y="112" width="74" height="49" rx="19" fill="#F7F8F3" stroke="#81917F" stroke-width="3"/><path d="M62 112c1-21 13-34 28-34s27 13 28 34" stroke="#81917F" stroke-width="3"/><path d="M69 56a16 16 0 0 1 32 0v23a10 10 0 0 1-20 0V61m47-5a16 16 0 0 0-32 0v23a10 10 0 0 0 20 0V61" stroke="#82927F" stroke-width="6" stroke-linecap="round"/><circle cx="90" cy="137" r="3" fill="#81917F"/></svg></div>
             <div class="product-info"><p class="product-category" data-i18n="catEarbuds">Earbuds</p><h3 data-product-name="earbuds">Rixus RXBH63C Wireless Earbuds Touch Case Pro Beige</h3><p class="model"><span data-i18n="modelLabel">Model</span>: RXBH63C</p><div class="price-template" hidden><del></del><span class="discount"></span><strong></strong><span class="saving"></span></div><button class="product-buy" type="button"><span data-i18n="productCta">Discover product</span><span>↗</span></button></div>
           </article>
@@ -1031,7 +1042,7 @@
     <div class="wrap">
       <div class="footer-main">
         <div class="footer-brand"><a class="brand" href="#" aria-label="Tudo para Telemóvel home"><span class="brand-wordmark">Tudo para Telemóvel<span class="brand-dot" aria-hidden="true">.</span></span></a><p data-i18n="footerBrand">Acessórios para o telemóvel que já adora.</p></div>
-        <div><h3 data-i18n="footerExplore">Explore</h3><div class="footer-links"><a href="#shop" data-i18n="navShop">Shop</a><a href="#categories" data-i18n="navCategories">Categories</a><a href="#guides" data-i18n="navGuides">Guides</a></div></div>
+        <div><h3 data-i18n="footerExplore">Explore</h3><div class="footer-links"><a href="#shop" data-i18n="navShop">Shop</a><a href="#categories" data-i18n="navCategories">Categories</a><a href="#guides" data-i18n="navGuides">Guides</a><a href="./admin/">Admin</a></div></div>
         <div><h3 data-i18n="footerContact">Get in touch</h3><div class="footer-links"><a href="tel:+31402025596">+31 (0)40 202 5596</a><a href="mailto:info@4phones.eu">info@4phones.eu</a></div></div>
         <div><h3 data-i18n="footerHours">We're here for you</h3><div class="footer-links"><span data-i18n="hours">Monday to Friday</span><span>9:00–18:00</span><a href="https://wa.me/31402025596" target="_blank" rel="noopener noreferrer" data-i18n="footerWhatsapp">Chat on WhatsApp ↗</a></div></div>
       </div>
@@ -1066,10 +1077,10 @@
       en: {
         announcement: "Accessories for your everyday", cartTitle: "Your cart", cartEmpty: "Your cart is empty.", cartTotal: "Total:", cartQuantity: "Quantity", cartCheckout: "Checkout via IfThenPay", cartClose: "Close cart", cartOpen: "Open cart", cartRemove: "Remove item", navShop: "Shop", navCategories: "Categories", navOurApproach: "Our approach", navGuides: "Guides", navCart: "Cart",
         heroEyebrow: "Accessories for your phone", heroTitle: "Everything your phone", heroEm: "needs.", heroCopy: "A better everyday starts with the little things. Discover considered cases, dependable charging and clever accessories made to keep up.", heroCta: "Shop now", heroCategoriesLabel: "Shop by category", heroCatCases: "Cases", heroCatChargers: "Chargers", heroCatCables: "Cables", heroCatScreen: "Screen protectors",
-        phoneSelectorLabel: "Choose your phone", phoneSelectorPlaceholder: "Select a model", phoneSelectionPrefix: "Showing products for ", compatibilityLabel: "For iPhone 16 Pro",
+        phoneSelectorLabel: "Choose your phone", phoneSelectorPlaceholder: "Select a model", phoneSelectionPrefix: "Showing products for ", compatibilityLabel: "For iPhone 16 Pro", compatibilityPrefix: "For ",
         trustDelivery: "Delivery across Portugal", trustQuality: "Picked for quality", trustHelp: "Here if you need us", trustSecure: "Secure checkout coming soon",
         categoriesEyebrow: "The good stuff", categoriesTitle: "Shop by category", categoriesCopy: "Small upgrades, big everyday difference. Find the right companion for your phone.", catCases: "Phone cases", catChargers: "Chargers", catCables: "Cables", catScreen: "Screen protectors", catEarbuds: "Earbuds", catPower: "Power banks", countCases: "2 picks", countChargers: "3 picks", countCables: "1 pick", countScreen: "1 pick", countEarbuds: "1 pick", countPower: "1 pick",
-        shopEyebrow: "A few everyday favourites", shopTitle: "Good things, picked for you", shopCopy: "Just the useful things. Thoughtfully chosen for the way you use your phone.", filterAll: "All accessories", tagPopular: "Everyday essential", tagOnTheGo: "On the go", tagScreen: "Screen care", tagCase: "A little extra protection", modelLabel: "Model", productCta: "Add to cart", productsNote: "Product imagery is illustrative. Final supplier photography and confirmed model codes will be added before launch.",
+        shopEyebrow: "A few everyday favourites", shopTitle: "Good things, picked for you", shopCopy: "Just the useful things. Thoughtfully chosen for the way you use your phone.", filterAll: "All accessories", tagPopular: "Everyday essential", tagOnTheGo: "On the go", tagScreen: "Screen care", tagCase: "A little extra protection", modelLabel: "Model", productCta: "Add to cart", productsNote: "Product imagery is illustrative. Final supplier photography and confirmed model codes will be added before launch.", catalogUnavailable: "Live product and price updates are unavailable. Showing the preview catalogue.", imagePlaceholder: "Photo coming soon", savePrefix: "Save",
         storyEyebrow: "A little more thoughtful", storyTitle: "Because your phone deserves a little care.", storyCopy: "The right everyday accessories can help you enjoy your phone for longer. We make it easier to find useful, well-chosen pieces without the noise.", storyLink: "Shop Now",
         reviewsEyebrow: "A little love from customers", reviewsTitle: "Good words, good people", googleRating: "Google-style rating preview", reviewOne: "“Exactly what I needed. The case feels lovely and arrived beautifully packed.”", reviewTwo: "“Easy to find the right charger and the whole experience felt refreshingly simple.”", reviewThree: "“A really useful cable, great quality and no fuss. I’ll be back.”", reviewerOne: "Alex M. · sample review", reviewerTwo: "Joana R. · sample review", reviewerThree: "Taylor M. · sample review", reviewDisclaimer: "Preview content only: rating and sample reviews are illustrative, not verified customer feedback.",
         guidesEyebrow: "A little help goes a long way", guidesTitle: "The accessory edit", guidesCopy: "Clear, simple advice to help you choose the everyday essentials that work for you.", guideCaseTitle: "How to choose a case that fits your life", guideCaseCopy: "From slim and simple to extra grip, start with the protection and feel you prefer.", guideChargeTitle: "A simple guide to choosing a charger", guideChargeCopy: "Understand watts, ports and what your phone actually needs.", guideCableTitle: "The right cable, without the guesswork", guideCableCopy: "USB-C, charging speed and everyday durability—explained simply.",
@@ -1078,10 +1089,10 @@
       pt: {
         announcement: "Acessórios pensados para o seu dia a dia", cartTitle: "O seu carrinho", cartEmpty: "O carrinho está vazio.", cartTotal: "Total:", cartQuantity: "Quantidade", cartCheckout: "Finalizar compra via IfThenPay", cartClose: "Fechar carrinho", cartOpen: "Abrir carrinho", cartRemove: "Remover artigo", navShop: "Loja", navCategories: "Categorias", navOurApproach: "A nossa abordagem", navGuides: "Guias", navCart: "Carrinho",
         heroEyebrow: "Acessórios para o seu telemóvel", heroTitle: "Tudo o que o seu telemóvel", heroEm: "precisa.", heroCopy: "Um dia a dia melhor começa nas pequenas coisas. Descubra capas bem pensadas, carregadores fiáveis e acessórios práticos que acompanham o seu ritmo.", heroCta: "Comprar agora", heroCategoriesLabel: "Comprar por categoria", heroCatCases: "Capas", heroCatChargers: "Carregadores", heroCatCables: "Cabos", heroCatScreen: "Películas",
-        phoneSelectorLabel: "Escolha o seu telemóvel", phoneSelectorPlaceholder: "Selecione o modelo", phoneSelectionPrefix: "A mostrar produtos para ", compatibilityLabel: "Para iPhone 16 Pro",
+        phoneSelectorLabel: "Escolha o seu telemóvel", phoneSelectorPlaceholder: "Selecione o modelo", phoneSelectionPrefix: "A mostrar produtos para ", compatibilityLabel: "Para iPhone 16 Pro", compatibilityPrefix: "Para ",
         trustDelivery: "Entregas em Portugal", trustQuality: "Qualidade selecionada", trustHelp: "Conte connosco", trustSecure: "Pagamento seguro em breve",
         categoriesEyebrow: "Essenciais do dia a dia", categoriesTitle: "Comprar por categoria", categoriesCopy: "Pequenas melhorias que fazem a diferença. Encontre o acessório ideal para o seu telemóvel.", catCases: "Capas para telemóvel", catChargers: "Carregadores", catCables: "Cabos", catScreen: "Películas protetoras", catEarbuds: "Auriculares", catPower: "Baterias externas", countCases: "2 opções", countChargers: "3 opções", countCables: "1 opção", countScreen: "1 opção", countEarbuds: "1 opção", countPower: "1 opção",
-        shopEyebrow: "Favoritos para todos os dias", shopTitle: "Boas escolhas, para si", shopCopy: "Só o que é útil. Acessórios escolhidos a pensar na forma como usa o seu telemóvel.", filterAll: "Todos os acessórios", tagPopular: "Essencial do dia a dia", tagOnTheGo: "Sempre consigo", tagScreen: "Proteção do ecrã", tagCase: "Proteção extra", modelLabel: "Modelo", productCta: "Adicionar ao carrinho", productsNote: "As imagens são ilustrativas. As fotografias e referências definitivas do fornecedor serão adicionadas antes do lançamento.",
+        shopEyebrow: "Favoritos para todos os dias", shopTitle: "Boas escolhas, para si", shopCopy: "Só o que é útil. Acessórios escolhidos a pensar na forma como usa o seu telemóvel.", filterAll: "Todos os acessórios", tagPopular: "Essencial do dia a dia", tagOnTheGo: "Sempre consigo", tagScreen: "Proteção do ecrã", tagCase: "Proteção extra", modelLabel: "Modelo", productCta: "Adicionar ao carrinho", productsNote: "As imagens são ilustrativas. As fotografias e referências definitivas do fornecedor serão adicionadas antes do lançamento.", catalogUnavailable: "Não foi possível carregar produtos e preços atualizados. A mostrar o catálogo de pré-visualização.", imagePlaceholder: "Fotografia em breve", savePrefix: "Poupe",
         storyEyebrow: "Escolhas com intenção", storyTitle: "O seu telemóvel merece um pouco mais de cuidado.", storyCopy: "Os acessórios certos ajudam a aproveitar o seu telemóvel durante mais tempo. Tornamos mais fácil encontrar peças úteis e bem escolhidas, sem complicações.", storyLink: "Comprar agora",
         reviewsEyebrow: "Opiniões de clientes", reviewsTitle: "Boas palavras, boas pessoas", googleRating: "Pré-visualização de avaliação estilo Google", reviewOne: "“Era mesmo o que precisava. A capa é muito agradável e chegou numa embalagem bonita.”", reviewTwo: "“Foi fácil encontrar o carregador certo. Uma experiência simples e sem complicações.”", reviewThree: "“Um cabo muito prático, com ótima qualidade. Vou voltar a comprar.”", reviewerOne: "Alex M. · avaliação de exemplo", reviewerTwo: "Joana R. · avaliação de exemplo", reviewerThree: "Taylor M. · avaliação de exemplo", reviewDisclaimer: "Conteúdo de pré-visualização: classificação e avaliações são exemplos ilustrativos, não correspondem a opiniões verificadas.",
         guidesEyebrow: "Uma pequena ajuda faz a diferença", guidesTitle: "Guia de acessórios", guidesCopy: "Conselhos simples para escolher os acessórios essenciais mais adequados a si.", guideCaseTitle: "Como escolher uma capa à sua medida", guideCaseCopy: "De uma capa simples e fina a uma opção com mais aderência: escolha a proteção e o toque ideais.", guideChargeTitle: "Um guia simples para escolher carregador", guideChargeCopy: "Saiba mais sobre watts, portas e o que o seu telemóvel realmente precisa.", guideCableTitle: "Como escolher o cabo certo, sem dúvidas", guideCableCopy: "USB-C, velocidade de carregamento e resistência explicados sem complicações.",
@@ -1103,6 +1114,232 @@
 
     let finishHeroTyping = null;
     let activeLanguage = "pt";
+    const categoryI18nKeys = {
+      cases: "catCases",
+      chargers: "catChargers",
+      cables: "catCables",
+      "screen-protectors": "catScreen",
+      earbuds: "catEarbuds",
+      "power-banks": "catPower"
+    };
+    const productGrid = document.querySelector(".product-grid");
+    let catalogProducts = null;
+    let catalogState = "preview";
+    let activeProductFilter = "all";
+
+    function formatCurrency(amount) {
+      const locale = activeLanguage === "pt" ? "pt-PT" : "en-IE";
+      return new Intl.NumberFormat(locale, { style: "currency", currency: "EUR" }).format(amount);
+    }
+
+    function renderProductPricing(card, product) {
+      const template = card.querySelector(".price-template");
+      const finalPrice = template.querySelector("strong");
+      const regularPriceElement = template.querySelector("del");
+      const discountBadge = template.querySelector(".discount");
+      const savings = template.querySelector(".saving");
+      template.hidden = false;
+
+      const regularPrice = product && product.regular_price != null ? Number(product.regular_price) : null;
+      const salePrice = product && product.sale_price != null ? Number(product.sale_price) : null;
+      const hasDiscount = regularPrice !== null && salePrice !== null && salePrice < regularPrice;
+
+      if (regularPrice === null && salePrice === null) {
+        finalPrice.textContent = "€ __,__";
+        regularPriceElement.textContent = "€ __,__";
+        discountBadge.textContent = "-__%";
+        savings.textContent = translations[activeLanguage].savePrefix + " € __,__";
+        regularPriceElement.hidden = false;
+        discountBadge.hidden = false;
+        savings.hidden = false;
+        return;
+      }
+
+      const currentPrice = hasDiscount ? salePrice : salePrice !== null ? salePrice : regularPrice;
+      finalPrice.textContent = formatCurrency(currentPrice);
+      regularPriceElement.hidden = !hasDiscount;
+      discountBadge.hidden = !hasDiscount;
+      savings.hidden = !hasDiscount;
+
+      if (hasDiscount) {
+        regularPriceElement.textContent = formatCurrency(regularPrice);
+        discountBadge.textContent = "-" + Math.round((regularPrice - salePrice) / regularPrice * 100) + "%";
+        savings.textContent = translations[activeLanguage].savePrefix + " " + formatCurrency(regularPrice - salePrice);
+      }
+    }
+
+    function createProductCard(product) {
+      const card = document.createElement("article");
+      card.className = "product";
+      card.dataset.productId = product.id;
+
+      const image = document.createElement("div");
+      image.className = "product-image";
+      const categoryLink = Array.from(document.querySelectorAll(".category[data-filter-link]"))
+        .find((link) => link.dataset.filterLink === product.category);
+      const categoryIcon = categoryLink ? categoryLink.querySelector(".category-art svg") : null;
+      if (categoryIcon) {
+        image.append(categoryIcon.cloneNode(true));
+      } else {
+        const placeholder = document.createElement("span");
+        placeholder.className = "product-placeholder";
+        image.append(placeholder);
+      }
+
+      const info = document.createElement("div");
+      info.className = "product-info";
+      const category = document.createElement("p");
+      category.className = "product-category";
+      const name = document.createElement("h3");
+      name.dataset.productName = product.id;
+      const compatibility = document.createElement("p");
+      compatibility.className = "product-compatibility";
+      const model = document.createElement("p");
+      model.className = "model";
+      const priceTemplate = document.createElement("div");
+      priceTemplate.className = "price-template";
+      priceTemplate.innerHTML = "<del></del><span class=\"discount\"></span><strong></strong><span class=\"saving\"></span>";
+      const addButton = document.createElement("button");
+      addButton.className = "product-buy";
+      addButton.type = "button";
+      addButton.innerHTML = "<span></span><span aria-hidden=\"true\">↗</span>";
+      info.append(category, name, compatibility, model, priceTemplate, addButton);
+      card.append(image, info);
+      return card;
+    }
+
+    function updateProductCard(card, product) {
+      card.hidden = false;
+      card.dataset.productId = product.id;
+      card.dataset.category = product.category;
+
+      let category = card.querySelector(".product-category");
+      if (!category) {
+        category = document.createElement("p");
+        category.className = "product-category";
+        card.querySelector(".product-info").prepend(category);
+      }
+      const categoryKey = categoryI18nKeys[product.category];
+      category.textContent = categoryKey ? translations[activeLanguage][categoryKey] : product.category;
+
+      const name = card.querySelector("h3");
+      name.dataset.productName = product.id;
+      name.textContent = product[activeLanguage === "pt" ? "name_pt" : "name_en"];
+
+      const model = card.querySelector(".model");
+      model.textContent = translations[activeLanguage].modelLabel + ": " + product.model_number;
+
+      let compatibility = card.querySelector(".product-compatibility");
+      if (!compatibility) {
+        compatibility = document.createElement("p");
+        compatibility.className = "product-compatibility";
+        model.before(compatibility);
+      }
+      const compatibleModels = product.compatible_models;
+      compatibility.hidden = compatibleModels.length === 0;
+      compatibility.textContent = translations[activeLanguage].compatibilityPrefix + compatibleModels.join(", ");
+
+      const image = card.querySelector(".product-image");
+      let photo = image.querySelector(".product-photo");
+      const placeholder = image.querySelector(".product-placeholder");
+      const illustrations = image.querySelectorAll("svg");
+      if (product.image_url) {
+        if (!photo) {
+          photo = document.createElement("img");
+          photo.className = "product-photo";
+          photo.loading = "lazy";
+          photo.decoding = "async";
+          image.append(photo);
+        }
+        photo.src = product.image_url;
+        photo.alt = product[activeLanguage === "pt" ? "name_pt" : "name_en"];
+        photo.hidden = false;
+        illustrations.forEach((illustration) => { illustration.hidden = true; });
+        if (placeholder) placeholder.hidden = true;
+      } else {
+        if (photo) photo.hidden = true;
+        illustrations.forEach((illustration) => { illustration.hidden = false; });
+        if (placeholder) placeholder.hidden = illustrations.length > 0;
+      }
+
+      const addButtonLabel = card.querySelector(".product-buy span");
+      addButtonLabel.textContent = translations[activeLanguage].productCta;
+      renderProductPricing(card, product);
+    }
+
+    function updateCategoryCounts(products) {
+      document.querySelectorAll(".category[data-filter-link]").forEach((link) => {
+        const count = products.filter((product) => product.category === link.dataset.filterLink).length;
+        const countLabel = activeLanguage === "pt"
+          ? count + (count === 1 ? " opção" : " opções")
+          : count + (count === 1 ? " pick" : " picks");
+        link.querySelector(".category-count").textContent = countLabel;
+      });
+    }
+
+    function renderCatalog(products) {
+      const existingCards = new Map();
+      productGrid.querySelectorAll(".product[data-product-id]").forEach((card) => {
+        existingCards.set(card.dataset.productId, card);
+      });
+      const activeIds = new Set();
+
+      products.forEach((product) => {
+        const card = existingCards.get(product.id) || createProductCard(product);
+        updateProductCard(card, product);
+        productGrid.append(card);
+        activeIds.add(product.id);
+      });
+
+      productGrid.querySelectorAll(".product[data-product-id]").forEach((card) => {
+        card.hidden = !activeIds.has(card.dataset.productId)
+          || (activeProductFilter !== "all" && card.dataset.category !== activeProductFilter);
+      });
+      updateCategoryCounts(products);
+    }
+
+    function updateProductsNote() {
+      const note = document.querySelector(".products-note");
+      note.hidden = catalogState === "live";
+      if (!note.hidden) {
+        const key = catalogState === "unavailable" ? "catalogUnavailable" : "productsNote";
+        note.textContent = translations[activeLanguage][key];
+      }
+    }
+
+    async function loadProductCatalog() {
+      if (window.location.protocol === "file:") return;
+      try {
+        const response = await fetch("/api/products", { headers: { Accept: "application/json" } });
+        if (!response.ok) {
+          catalogState = "unavailable";
+          updateProductsNote();
+          console.error("Could not load product catalogue: request failed with status", response.status);
+          return;
+        }
+
+        const products = await response.json();
+        if (!Array.isArray(products)) throw new Error("The product catalogue response was not a list.");
+        products.forEach((product) => {
+          if (!product || typeof product.id !== "string" || !product.id
+            || typeof product.name_en !== "string" || typeof product.name_pt !== "string"
+            || typeof product.model_number !== "string" || !categoryI18nKeys[product.category]
+            || !Array.isArray(product.compatible_models)) {
+            throw new Error("The product catalogue contains an invalid product.");
+          }
+        });
+
+        catalogProducts = products;
+        renderCatalog(products);
+        catalogState = "live";
+        updateProductsNote();
+      } catch (error) {
+        catalogState = "unavailable";
+        updateProductsNote();
+        console.error("Could not load product catalogue.", error);
+      }
+    }
+
     const phoneModelSelector = document.getElementById("phone-model-selector");
     const phoneSelectionNote = document.getElementById("phone-selection-note");
     function updatePhoneSelectionNote() {
@@ -1134,6 +1371,8 @@
         const product = productNames[element.dataset.productName];
         if (product) element.textContent = product[selected];
       });
+      if (catalogProducts !== null) renderCatalog(catalogProducts);
+      updateProductsNote();
       document.querySelectorAll("[data-lang]").forEach((button) => {
         button.setAttribute("aria-pressed", String(button.dataset.lang === selected));
       });
@@ -1197,15 +1436,16 @@
       renderCart();
       if (!cartDrawer.open) cartDrawer.showModal();
     }
-    document.querySelectorAll(".product-buy").forEach((button) => {
-      button.addEventListener("click", () => {
-        const product = button.closest(".product");
-        const modelCode = product.querySelector(".model").textContent.split(":").pop().trim();
-        const item = cart.get(modelCode);
-        if (item) item.quantity += 1;
-        else cart.set(modelCode, { product: product, quantity: 1 });
-        openCart();
-      });
+    productGrid.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      const button = event.target.closest(".product-buy");
+      if (!button) return;
+      const product = button.closest(".product");
+      const modelCode = product.querySelector(".model").textContent.split(":").pop().trim();
+      const item = cart.get(modelCode);
+      if (item) item.quantity += 1;
+      else cart.set(modelCode, { product: product, quantity: 1 });
+      openCart();
     });
     document.querySelector(".bag-link").addEventListener("click", openCart);
     document.querySelector("[data-cart-close]").addEventListener("click", () => cartDrawer.close());
@@ -1222,6 +1462,7 @@
     document.querySelectorAll(".filter").forEach((button) => {
       button.addEventListener("click", () => {
         const category = button.dataset.filter;
+        activeProductFilter = category;
         document.querySelectorAll(".filter").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
         document.querySelectorAll(".product").forEach((product) => {
           product.hidden = category !== "all" && product.dataset.category !== category;
@@ -1254,6 +1495,8 @@
     let savedLanguage = "pt";
     try { savedLanguage = localStorage.getItem("morrow-language") || "pt"; } catch (error) { /* Portuguese remains the default. */ }
     setLanguage(savedLanguage);
+    document.querySelectorAll(".product").forEach((card) => renderProductPricing(card, null));
+    loadProductCatalog();
 
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (!motionPreference.matches && "IntersectionObserver" in window) {
