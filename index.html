@@ -792,7 +792,7 @@
     .product-grid .product .product-image::after { display: none; }
     .product-image svg { color: #0f0f0f; filter: none; }
     .product-tag { border: 1px solid #e3e3e3; background: #fff; color: #0f0f0f; box-shadow: none; }
-    .price-template .discount, .price-template .saving {
+    .price-template .discount {
       display: inline-flex;
       align-items: center;
       border-radius: 999px;
@@ -801,6 +801,7 @@
       color: #0f0f0f;
       font-weight: 700;
     }
+    .price-template .saving { display: inline-flex; align-items: center; }
     .product:hover { border-color: #c0c0c0; }
     .filter:not([aria-pressed="true"]):hover { border-color: #0f0f0f; background: #f3f3f3; color: #0f0f0f; }
     .category-art::before { background: #f3f3f3; box-shadow: inset 0 0 0 1px #e3e3e3, 0 10px 24px #0f0f0f0d; }
@@ -846,6 +847,10 @@
     .price-template del { grid-area: regular; color: #73776f; font-size: 10px; }
     .price-template .discount { grid-area: discount; }
     .price-template .saving { grid-area: saving; color: #0f0f0f; font-size: 10px; }
+    .price-template[data-empty] strong { min-height: 1.2em; }
+    .price-template[data-empty] del::after,
+    .price-template[data-empty] .saving::after { display: block; width: 70px; border-top: 1px solid #73776f; margin-top: .5em; content: ""; }
+    .price-template[data-empty] .discount { width: 44px; height: 19px; padding: 0; }
     .price-template del[hidden], .price-template .discount[hidden], .price-template .saving[hidden] { display: none; }
     .product-photo { position: relative; z-index: 1; width: 86%; height: 86%; object-fit: contain; }
     .product-photo[hidden] { display: none; }
@@ -1160,11 +1165,18 @@
         regularPriceElement.textContent = "";
         discountBadge.textContent = "";
         savings.textContent = "";
-        template.hidden = true;
+        regularPriceElement.hidden = false;
+        discountBadge.hidden = false;
+        savings.hidden = false;
+        template.hidden = false;
+        template.dataset.empty = "true";
+        template.setAttribute("aria-hidden", "true");
         return;
       }
 
       template.hidden = false;
+      template.removeAttribute("data-empty");
+      template.removeAttribute("aria-hidden");
       const currentPrice = hasDiscount ? salePrice : salePrice !== null ? salePrice : regularPrice;
       finalPrice.textContent = formatCurrency(currentPrice);
       regularPriceElement.hidden = !hasDiscount;

@@ -257,17 +257,25 @@ function createProductCard(product) {
   badge.className = "sale-badge";
   const saving = document.createElement("span");
   saving.className = "product-saving";
-  price.hidden = !hasPrices;
-  regularPrice.hidden = !hasDiscount;
-  badge.hidden = !hasDiscount;
-  saving.hidden = !hasDiscount;
+  price.hidden = false;
   if (hasPrices) {
+    regularPrice.hidden = !hasDiscount;
+    badge.hidden = !hasDiscount;
+    saving.hidden = !hasDiscount;
+    price.removeAttribute("data-empty");
+    price.removeAttribute("aria-hidden");
     finalPrice.textContent = formatCurrency(hasDiscount ? sale : sale !== null ? sale : regular);
     if (hasDiscount) {
       regularPrice.textContent = formatCurrency(regular);
       badge.textContent = "-" + Math.round((regular - sale) / regular * 100) + "%";
       saving.textContent = (activeLanguage === "pt" ? "Poupa " : "Save ") + formatCurrency(regular - sale);
     }
+  } else {
+    regularPrice.hidden = false;
+    badge.hidden = false;
+    saving.hidden = false;
+    price.dataset.empty = "true";
+    price.setAttribute("aria-hidden", "true");
   }
   price.append(finalPrice, regularPrice, badge, saving);
 
