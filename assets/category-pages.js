@@ -244,6 +244,7 @@ function createProductCard(product) {
   const model = document.createElement("p");
   model.className = "product-model";
   model.textContent = (activeLanguage === "pt" ? "Modelo: " : "Model: ") + product.model_number;
+  model.hidden = !product.model_number;
 
   const price = document.createElement("div");
   price.className = "product-price";
@@ -292,8 +293,18 @@ function renderProducts(products) {
   productGrid.replaceChildren();
   const matchingProducts = products.filter((product) => product.category === categoryContent.key);
   matchingProducts.forEach((product) => productGrid.append(createProductCard(product)));
-  catalogStatusKind = matchingProducts.length ? "products" : "empty";
+  catalogStatusKind = catalogPreviewActive ? "preview" : matchingProducts.length ? "products" : "empty";
   updateCatalogStatus();
+}
+
+let catalogPreviewActive = false;
+
+function showPreviewProducts() {
+  if (!Array.isArray(window.catalogPreviewProducts)) return false;
+  catalogPreviewActive = true;
+  catalogProducts = window.catalogPreviewProducts;
+  renderProducts(catalogProducts);
+  return true;
 }
 
 function updateCatalogStatus() {
@@ -302,12 +313,14 @@ function updateCatalogStatus() {
     pt: {
       offline: "O catálogo de produtos fica disponível quando a loja estiver online.",
       error: "Não foi possível carregar os produtos. Tenta novamente mais tarde.",
-      empty: "Ainda não há produtos disponíveis nesta categoria."
+      empty: "Ainda não há produtos disponíveis nesta categoria.",
+      preview: "A mostrar o catálogo de pré-visualização; as atualizações em tempo real não estão disponíveis."
     },
     en: {
       offline: "The product catalogue will be available when the shop is online.",
       error: "Products could not be loaded. Please try again later.",
-      empty: "There are no products available in this category yet."
+      empty: "There are no products available in this category yet.",
+      preview: "Showing the preview catalogue; live updates are unavailable."
     }
   };
   if (catalogStatusKind !== "products") catalogStatus.textContent = messages[activeLanguage][catalogStatusKind];
@@ -315,8 +328,10 @@ function updateCatalogStatus() {
 
 async function loadProducts() {
   if (window.location.protocol === "file:") {
-    catalogStatusKind = "offline";
-    updateCatalogStatus();
+    if (!showPreviewProducts()) {
+      catalogStatusKind = "offline";
+      updateCatalogStatus();
+    }
     return;
   }
   try {
@@ -324,12 +339,16 @@ async function loadProducts() {
     if (!response.ok) throw new Error("Catalogue request failed with status " + response.status);
     const products = await response.json();
     if (!Array.isArray(products)) throw new Error("The product catalogue response was not a list.");
+    catalogPreviewActive = false;
     catalogProducts = products;
     renderProducts(products);
   } catch (error) {
-    catalogStatusKind = "error";
-    updateCatalogStatus();
-    console.error("Could not load category products.", error);
+    if (!showPreviewProducts()) {
+      catalogStatusKind = "error";
+      updateCatalogStatus();
+    } else {
+      console.error("Could not load live category products; showing the preview catalogue.", error);
+    }
   }
 }
 
@@ -338,5 +357,10 @@ if (categoryContent) {
   document.querySelectorAll("[data-lang]").forEach((button) => {
     button.addEventListener("click", () => updateLanguage(button.dataset.lang));
   });
+  if (Array.isArray(window.catalogPreviewProducts)) {
+    catalogPreviewActive = true;
+    catalogProducts = window.catalogPreviewProducts;
+    renderProducts(catalogProducts);
+  }
   loadProducts();
 }

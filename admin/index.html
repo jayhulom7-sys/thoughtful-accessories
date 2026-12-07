@@ -136,7 +136,7 @@
             </div>
             <div class="field">
               <label for="product-model">Referência do fornecedor</label>
-              <input id="product-model" maxlength="80" required>
+              <input id="product-model" maxlength="80">
             </div>
             <div class="field">
               <label for="product-compatibility">Compatibilidade</label>
@@ -261,7 +261,7 @@
         const title = document.createElement("h3");
         title.textContent = product.name_pt;
         const model = document.createElement("p");
-        model.textContent = product.model_number + " · " + product.category + (product.active ? "" : " · oculto");
+        model.textContent = (product.model_number ? product.model_number + " · " : "") + product.category + (product.active ? "" : " · oculto");
         const price = document.createElement("p");
         if (product.sale_price !== null && product.regular_price !== null && product.sale_price < product.regular_price) {
           const current = document.createElement("strong");

@@ -854,7 +854,7 @@
     .price-template del[hidden], .price-template .discount[hidden], .price-template .saving[hidden] { display: none; }
     .product-photo { position: relative; z-index: 1; width: 86%; height: 86%; object-fit: contain; }
     .product-photo[hidden] { display: none; }
-    .product-placeholder { color: #73776f; font-size: 10px; }
+    .product-placeholder { position: relative; z-index: 1; display: grid; width: 100%; height: 100%; place-items: center; padding: 12px; color: #73776f; font-size: 10px; text-align: center; }
     @media (max-width: 760px) {
       .phone-selector { width: 100%; max-width: 360px; }
       .price-template strong { font-size: 19px; }
@@ -1082,6 +1082,7 @@
     <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.04 3C8.88 3 3.05 8.78 3.05 15.9c0 2.27.6 4.48 1.74 6.42L3 29l6.88-1.79a13.1 13.1 0 0 0 6.16 1.55h.01c7.16 0 12.99-5.78 12.99-12.9 0-3.45-1.35-6.69-3.8-9.12A12.91 12.91 0 0 0 16.04 3Zm0 23.56h-.01c-1.9 0-3.76-.51-5.38-1.48l-.39-.23-4.08 1.06 1.09-3.96-.25-.4a10.62 10.62 0 0 1-1.64-5.65c0-5.88 4.81-10.66 10.72-10.66 2.86 0 5.55 1.11 7.57 3.12a10.55 10.55 0 0 1 3.14 7.54c0 5.88-4.81 10.66-10.77 10.66Zm5.89-7.98c-.32-.16-1.9-.94-2.2-1.05-.3-.1-.51-.16-.72.16-.22.32-.83 1.05-1.02 1.26-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.61-1.9-1.8-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.56.16-.19.22-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.72-1.72-.99-2.36-.26-.62-.52-.54-.72-.55l-.62-.01c-.22 0-.56.08-.86.4-.3.32-1.13 1.1-1.13 2.67s1.16 3.09 1.32 3.3c.16.21 2.28 3.46 5.52 4.85.77.33 1.37.53 1.83.67.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37Z"/></svg>
   </a>
 
+  <script src="./assets/catalog-preview.js"></script>
   <script>
     const translations = {
       en: {
@@ -1090,7 +1091,7 @@
         phoneSelectorLabel: "Choose your phone", phoneSelectorPlaceholder: "Select a model", phoneSelectionPrefix: "Showing products for ", compatibilityLabel: "For iPhone 16 Pro", compatibilityPrefix: "For ",
         trustDelivery: "Delivery across Portugal", trustQuality: "Picked for quality", trustHelp: "Here if you need us", trustSecure: "Secure checkout coming soon",
         categoriesEyebrow: "The good stuff", categoriesTitle: "Shop by category", categoriesCopy: "Small upgrades, big everyday difference. Find the right companion for your phone.", catCases: "Phone cases", catChargers: "Chargers", catCables: "Cables", catScreen: "Screen protectors", catEarbuds: "Earbuds", catPower: "Power banks", countCases: "2 picks", countChargers: "3 picks", countCables: "1 pick", countScreen: "1 pick", countEarbuds: "1 pick", countPower: "1 pick",
-        shopEyebrow: "A few everyday favourites", shopTitle: "Good things, picked for you", shopCopy: "Just the useful things. Thoughtfully chosen for the way you use your phone.", filterAll: "All accessories", tagPopular: "Everyday essential", tagOnTheGo: "On the go", tagScreen: "Screen care", tagCase: "A little extra protection", modelLabel: "Model", productCta: "Add to cart", productsNote: "Product imagery is illustrative. Final supplier photography and confirmed model codes will be added before launch.", catalogUnavailable: "Live product and price updates are unavailable. Showing the preview catalogue.", imagePlaceholder: "Photo coming soon", savePrefix: "Save",
+        shopEyebrow: "A few everyday favourites", shopTitle: "Good things, picked for you", shopCopy: "Just the useful things. Thoughtfully chosen for the way you use your phone.", filterAll: "All accessories", tagPopular: "Everyday essential", tagOnTheGo: "On the go", tagScreen: "Screen care", tagCase: "A little extra protection", modelLabel: "Model", productCta: "Add to cart", productsNote: "Product photos and model codes are pending confirmation.", catalogUnavailable: "Live product and price updates are unavailable. Showing the preview catalogue.", imagePlaceholder: "Photo coming soon", savePrefix: "Save",
         storyEyebrow: "A little more thoughtful", storyTitle: "Because your phone deserves a little care.", storyCopy: "The right everyday accessories can help you enjoy your phone for longer. We make it easier to find useful, well-chosen pieces without the noise.", storyLink: "Shop Now",
         reviewsEyebrow: "A little love from customers", reviewsTitle: "Good words, good people", googleRating: "Google-style rating preview", reviewOne: "“Exactly what I needed. The case feels lovely and arrived beautifully packed.”", reviewTwo: "“Easy to find the right charger and the whole experience felt refreshingly simple.”", reviewThree: "“A really useful cable, great quality and no fuss. I’ll be back.”", reviewerOne: "Alex M. · sample review", reviewerTwo: "Joana R. · sample review", reviewerThree: "Taylor M. · sample review", reviewDisclaimer: "Preview content only: rating and sample reviews are illustrative, not verified customer feedback.",
         guidesEyebrow: "A little help goes a long way", guidesTitle: "The accessory edit", guidesCopy: "Clear, simple advice to help you choose the everyday essentials that work for you.", guideCaseTitle: "How to choose a case that fits your life", guideCaseCopy: "From slim and simple to extra grip, start with the protection and feel you prefer.", guideChargeTitle: "A simple guide to choosing a charger", guideChargeCopy: "Understand watts, ports and what your phone actually needs.", guideCableTitle: "The right cable, without the guesswork", guideCableCopy: "USB-C, charging speed and everyday durability—explained simply.",
@@ -1102,7 +1103,7 @@
         phoneSelectorLabel: "Escolha o seu telemóvel", phoneSelectorPlaceholder: "Selecione o modelo", phoneSelectionPrefix: "A mostrar produtos para ", compatibilityLabel: "Para iPhone 16 Pro", compatibilityPrefix: "Para ",
         trustDelivery: "Entregas em Portugal", trustQuality: "Qualidade selecionada", trustHelp: "Conte connosco", trustSecure: "Pagamento seguro em breve",
         categoriesEyebrow: "Essenciais do dia a dia", categoriesTitle: "Comprar por categoria", categoriesCopy: "Pequenas melhorias que fazem a diferença. Encontre o acessório ideal para o seu telemóvel.", catCases: "Capas para telemóvel", catChargers: "Carregadores", catCables: "Cabos", catScreen: "Películas protetoras", catEarbuds: "Auriculares", catPower: "Baterias externas", countCases: "2 opções", countChargers: "3 opções", countCables: "1 opção", countScreen: "1 opção", countEarbuds: "1 opção", countPower: "1 opção",
-        shopEyebrow: "Favoritos para todos os dias", shopTitle: "Boas escolhas, para si", shopCopy: "Só o que é útil. Acessórios escolhidos a pensar na forma como usa o seu telemóvel.", filterAll: "Todos os acessórios", tagPopular: "Essencial do dia a dia", tagOnTheGo: "Sempre consigo", tagScreen: "Proteção do ecrã", tagCase: "Proteção extra", modelLabel: "Modelo", productCta: "Adicionar ao carrinho", productsNote: "As imagens são ilustrativas. As fotografias e referências definitivas do fornecedor serão adicionadas antes do lançamento.", catalogUnavailable: "Não foi possível carregar produtos e preços atualizados. A mostrar o catálogo de pré-visualização.", imagePlaceholder: "Fotografia em breve", savePrefix: "Poupe",
+        shopEyebrow: "Favoritos para todos os dias", shopTitle: "Boas escolhas, para si", shopCopy: "Só o que é útil. Acessórios escolhidos a pensar na forma como usa o seu telemóvel.", filterAll: "Todos os acessórios", tagPopular: "Essencial do dia a dia", tagOnTheGo: "Sempre consigo", tagScreen: "Proteção do ecrã", tagCase: "Proteção extra", modelLabel: "Modelo", productCta: "Adicionar ao carrinho", productsNote: "As fotografias dos produtos e os códigos dos modelos aguardam confirmação.", catalogUnavailable: "Não foi possível carregar produtos e preços atualizados. A mostrar o catálogo de pré-visualização.", imagePlaceholder: "Fotografia em breve", savePrefix: "Poupe",
         storyEyebrow: "Escolhas com intenção", storyTitle: "O seu telemóvel merece um pouco mais de cuidado.", storyCopy: "Os acessórios certos ajudam a aproveitar o seu telemóvel durante mais tempo. Tornamos mais fácil encontrar peças úteis e bem escolhidas, sem complicações.", storyLink: "Comprar agora",
         reviewsEyebrow: "Opiniões de clientes", reviewsTitle: "Boas palavras, boas pessoas", googleRating: "Pré-visualização de avaliação estilo Google", reviewOne: "“Era mesmo o que precisava. A capa é muito agradável e chegou numa embalagem bonita.”", reviewTwo: "“Foi fácil encontrar o carregador certo. Uma experiência simples e sem complicações.”", reviewThree: "“Um cabo muito prático, com ótima qualidade. Vou voltar a comprar.”", reviewerOne: "Alex M. · avaliação de exemplo", reviewerTwo: "Joana R. · avaliação de exemplo", reviewerThree: "Taylor M. · avaliação de exemplo", reviewDisclaimer: "Conteúdo de pré-visualização: classificação e avaliações são exemplos ilustrativos, não correspondem a opiniões verificadas.",
         guidesEyebrow: "Uma pequena ajuda faz a diferença", guidesTitle: "Guia de acessórios", guidesCopy: "Conselhos simples para escolher os acessórios essenciais mais adequados a si.", guideCaseTitle: "Como escolher uma capa à sua medida", guideCaseCopy: "De uma capa simples e fina a uma opção com mais aderência: escolha a proteção e o toque ideais.", guideChargeTitle: "Um guia simples para escolher carregador", guideChargeCopy: "Saiba mais sobre watts, portas e o que o seu telemóvel realmente precisa.", guideCableTitle: "Como escolher o cabo certo, sem dúvidas", guideCableCopy: "USB-C, velocidade de carregamento e resistência explicados sem complicações.",
@@ -1250,6 +1251,7 @@
 
       const model = card.querySelector(".model");
       model.textContent = translations[activeLanguage].modelLabel + ": " + product.model_number;
+      model.hidden = !product.model_number;
 
       let compatibility = card.querySelector(".product-compatibility");
       if (!compatibility) {
@@ -1263,7 +1265,7 @@
 
       const image = card.querySelector(".product-image");
       let photo = image.querySelector(".product-photo");
-      const placeholder = image.querySelector(".product-placeholder");
+      let placeholder = image.querySelector(".product-placeholder");
       const illustrations = image.querySelectorAll("svg");
       if (product.image_url) {
         if (!photo) {
@@ -1280,8 +1282,14 @@
         if (placeholder) placeholder.hidden = true;
       } else {
         if (photo) photo.hidden = true;
-        illustrations.forEach((illustration) => { illustration.hidden = false; });
-        if (placeholder) placeholder.hidden = illustrations.length > 0;
+        illustrations.forEach((illustration) => { illustration.hidden = true; });
+        if (!placeholder) {
+          placeholder = document.createElement("span");
+          placeholder.className = "product-placeholder";
+          image.append(placeholder);
+        }
+        placeholder.textContent = translations[activeLanguage].imagePlaceholder;
+        placeholder.hidden = false;
       }
 
       const addButtonLabel = card.querySelector(".product-buy span");
@@ -1523,6 +1531,10 @@
     document.getElementById("year").textContent = new Date().getFullYear();
     let savedLanguage = "pt";
     try { savedLanguage = localStorage.getItem("morrow-language") || "pt"; } catch (error) { /* Portuguese remains the default. */ }
+    if (Array.isArray(window.catalogPreviewProducts)) {
+      catalogProducts = window.catalogPreviewProducts;
+      renderCatalog(catalogProducts);
+    }
     const languageFromUrl = new URLSearchParams(window.location.search).get("lang");
     setLanguage(languageFromUrl === "en" ? "en" : languageFromUrl === "pt-PT" ? "pt" : savedLanguage);
     const categoryFromUrl = new URLSearchParams(window.location.search).get("category");
