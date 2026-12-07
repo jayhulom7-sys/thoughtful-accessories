@@ -158,8 +158,17 @@ function shopUrl(language) {
 function updateLanguage(language) {
   activeLanguage = language;
   const content = categoryContent[language];
+  const search = new URLSearchParams(window.location.search);
+  const selectedModel = search.get("model");
+  const selectedBrand = search.get("brand");
+  const selectedType = search.get("type");
+  const excludedModels = (search.get("excludeModels") || "").split("|").filter(Boolean);
+  const selectedFilter = selectedModel || selectedType
+    || (selectedBrand && excludedModels.length
+      ? (language === "pt" ? "Samsung · outros modelos" : "Samsung · other models")
+      : selectedBrand);
   document.documentElement.lang = getLanguageCode(language);
-  document.title = content.title;
+  document.title = selectedFilter ? selectedFilter + " | " + content.title : content.title;
   document.querySelector('meta[name="description"]').content = content.description;
   document.querySelector('meta[property="og:title"]').content = content.title;
   document.querySelector('meta[property="og:description"]').content = content.description;
@@ -169,10 +178,14 @@ function updateLanguage(language) {
   document.getElementById("category-intro").textContent = content.intro;
   document.getElementById("guidance-title").textContent = content.guidanceTitle;
   document.getElementById("guidance-copy").textContent = content.guidance;
-  document.getElementById("products-title").textContent = language === "pt" ? "Produtos nesta categoria" : "Products in this category";
-  document.getElementById("products-copy").textContent = language === "pt"
-    ? "Consulta os artigos disponíveis e confirma os detalhes antes de escolher."
-    : "Browse the available items and check the details before choosing.";
+  document.getElementById("products-title").textContent = selectedFilter
+    ? (language === "pt" ? "Produtos para " : "Products for ") + selectedFilter
+    : language === "pt" ? "Produtos nesta categoria" : "Products in this category";
+  document.getElementById("products-copy").textContent = selectedFilter
+    ? (language === "pt" ? "A mostrar produtos compatíveis com " : "Showing products compatible with ") + selectedFilter + "."
+    : language === "pt"
+      ? "Consulta os artigos disponíveis e confirma os detalhes antes de escolher."
+      : "Browse the available items and check the details before choosing.";
   document.querySelector("[data-back-link]").textContent = language === "pt" ? "Voltar à loja" : "Back to shop";
   document.querySelector("[data-back-link]").href = new URL("../../index.html?lang=" + getLanguageCode(language), window.location.href).href;
   document.querySelector("[data-hero-shop-link]").href = shopUrl(language);
@@ -295,7 +308,8 @@ function renderProducts(products) {
   const selectedModel = search.get("model");
   const selectedBrand = search.get("brand");
   const selectedType = search.get("type");
-  const hasSelectionFilter = Boolean(selectedModel || selectedBrand || selectedType);
+  const excludedModels = (search.get("excludeModels") || "").split("|").filter(Boolean);
+  const hasSelectionFilter = Boolean(selectedModel || selectedBrand || selectedType || excludedModels.length);
   const matchingProducts = products.filter((product) => {
     if (product.category !== categoryContent.key) return false;
     const compatibleModels = Array.isArray(product.compatible_models) ? product.compatible_models : [];
@@ -318,6 +332,19 @@ function renderProducts(products) {
     ].join(" ").toLowerCase();
     if (selectedBrand && !searchableText.includes(selectedBrand.toLowerCase())) return false;
     if (selectedType && !searchableText.includes(selectedType.toLowerCase())) return false;
+    if (excludedModels.length) {
+      const brandModels = compatibleModels.filter((model) => {
+        return typeof model === "string" && model.toLowerCase().includes("samsung");
+      });
+      const otherBrandModels = brandModels.filter((model) => {
+        const modelLower = model.toLowerCase();
+        return !excludedModels.some((excludedModel) => {
+          const excludedLower = excludedModel.toLowerCase();
+          return modelLower === excludedLower || modelLower.startsWith(excludedLower + " ");
+        });
+      });
+      if (!otherBrandModels.length) return false;
+    }
     return true;
   });
   matchingProducts.forEach((product) => productGrid.append(createProductCard(product)));
@@ -344,14 +371,14 @@ function updateCatalogStatus() {
       offline: "O catálogo de produtos fica disponível quando a loja estiver online.",
       error: "Não foi possível carregar os produtos. Tenta novamente mais tarde.",
       empty: "Ainda não há produtos disponíveis nesta categoria.",
-      "selection-empty": "Ainda não há produtos disponíveis para esta seleção.",
+      "selection-empty": "Ainda não há produtos compatíveis com esta seleção.",
       preview: "A mostrar o catálogo de pré-visualização; as atualizações em tempo real não estão disponíveis."
     },
     en: {
       offline: "The product catalogue will be available when the shop is online.",
       error: "Products could not be loaded. Please try again later.",
       empty: "There are no products available in this category yet.",
-      "selection-empty": "There are no products available for this selection yet.",
+      "selection-empty": "No products match this selection yet.",
       preview: "Showing the preview catalogue; live updates are unavailable."
     }
   };

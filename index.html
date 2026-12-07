@@ -1206,6 +1206,7 @@
             if (item.model) query.set("model", item.model);
             if (item.brand) query.set("brand", item.brand);
             if (item.type) query.set("type", item.type);
+            if (item.excludeModels) query.set("excludeModels", item.excludeModels.join("|"));
             link.href = "./categorias/" + slug + "/?" + query.toString();
             link.textContent = item.label[language];
             listItem.append(link);

@@ -17,7 +17,13 @@ window.catalogNavigationMenus = [
           label: { en: "Samsung " + model, pt: "Samsung " + model },
           category: "cases",
           model: "Samsung Galaxy " + model
-        })).concat([{ label: { en: "All others", pt: "Todos os outros" }, category: "cases" }])
+        })).concat([{
+          label: { en: "All others", pt: "Todos os outros" },
+          category: "cases",
+          brand: "Samsung",
+          excludeModels: ["S26", "S25", "S24", "S23", "S22", "A55", "A54", "A53"]
+            .map((model) => "Samsung Galaxy " + model)
+        }])
       },
       {
         label: { en: "iPad", pt: "iPad" },
@@ -59,7 +65,13 @@ window.catalogNavigationMenus = [
           label: { en: "Samsung " + model, pt: "Samsung " + model },
           category: "screen-protectors",
           model: "Samsung Galaxy " + model
-        })).concat([{ label: { en: "All others", pt: "Todos os outros" }, category: "screen-protectors" }])
+        })).concat([{
+          label: { en: "All others", pt: "Todos os outros" },
+          category: "screen-protectors",
+          brand: "Samsung",
+          excludeModels: ["S26", "S25", "S24", "S23", "S22", "S21", "S20"]
+            .map((model) => "Samsung Galaxy " + model)
+        }])
       },
       {
         label: { en: "Forward Hydrogel Film Protector", pt: "Películas de hidrogel Forward" },
