@@ -291,9 +291,39 @@ function createProductCard(product) {
 
 function renderProducts(products) {
   productGrid.replaceChildren();
-  const matchingProducts = products.filter((product) => product.category === categoryContent.key);
+  const search = new URLSearchParams(window.location.search);
+  const selectedModel = search.get("model");
+  const selectedBrand = search.get("brand");
+  const selectedType = search.get("type");
+  const hasSelectionFilter = Boolean(selectedModel || selectedBrand || selectedType);
+  const matchingProducts = products.filter((product) => {
+    if (product.category !== categoryContent.key) return false;
+    const compatibleModels = Array.isArray(product.compatible_models) ? product.compatible_models : [];
+    if (selectedModel) {
+      const selectedModelLower = selectedModel.toLowerCase();
+      const modelMatches = compatibleModels.some((model) => {
+        if (typeof model !== "string") return false;
+        const modelLower = model.toLowerCase();
+        return selectedModelLower === "iphone"
+          ? modelLower.startsWith("iphone")
+          : modelLower === selectedModelLower;
+      });
+      if (!modelMatches) return false;
+    }
+
+    const searchableText = [
+      product.name_en,
+      product.name_pt,
+      ...compatibleModels
+    ].join(" ").toLowerCase();
+    if (selectedBrand && !searchableText.includes(selectedBrand.toLowerCase())) return false;
+    if (selectedType && !searchableText.includes(selectedType.toLowerCase())) return false;
+    return true;
+  });
   matchingProducts.forEach((product) => productGrid.append(createProductCard(product)));
-  catalogStatusKind = catalogPreviewActive ? "preview" : matchingProducts.length ? "products" : "empty";
+  catalogStatusKind = matchingProducts.length
+    ? catalogPreviewActive ? "preview" : "products"
+    : hasSelectionFilter ? "selection-empty" : "empty";
   updateCatalogStatus();
 }
 
@@ -314,12 +344,14 @@ function updateCatalogStatus() {
       offline: "O catálogo de produtos fica disponível quando a loja estiver online.",
       error: "Não foi possível carregar os produtos. Tenta novamente mais tarde.",
       empty: "Ainda não há produtos disponíveis nesta categoria.",
+      "selection-empty": "Ainda não há produtos disponíveis para esta seleção.",
       preview: "A mostrar o catálogo de pré-visualização; as atualizações em tempo real não estão disponíveis."
     },
     en: {
       offline: "The product catalogue will be available when the shop is online.",
       error: "Products could not be loaded. Please try again later.",
       empty: "There are no products available in this category yet.",
+      "selection-empty": "There are no products available for this selection yet.",
       preview: "Showing the preview catalogue; live updates are unavailable."
     }
   };
