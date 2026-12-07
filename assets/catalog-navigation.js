@@ -9,7 +9,7 @@ window.catalogNavigationMenus = [
           label: { en: "iPhone " + version, pt: "iPhone " + version },
           category: "cases",
           model: "iPhone " + version
-        })).concat([{ label: { en: "iPhone · other models", pt: "iPhone · outros modelos" }, category: "cases", model: "iPhone" }])
+        })).concat([{ label: { en: "iPhone", pt: "iPhone" }, category: "cases", model: "iPhone" }])
       },
       {
         label: { en: "Samsung", pt: "Samsung" },
