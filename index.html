@@ -189,7 +189,7 @@
     .footer h3 { margin-bottom: 12px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
     .footer-links { display: grid; gap: 9px; color: #60665e; font-size: 10px; }
     .footer-bottom { display: flex; justify-content: space-between; gap: 15px; border-top: 1px solid #dedfd8; padding-top: 17px; color: var(--muted); font-size: 9px; }
-    .footer-admin { color: #888b84; font-size: 9px; }
+    .footer-admin { color: #888; font-size: 11px; }
     .whatsapp { position: fixed; right: 17px; bottom: 17px; z-index: 30; width: 55px; height: 55px; display: grid; place-items: center; border: 3px solid white; border-radius: 50%; background: #25d366; color: white; box-shadow: 0 4px 18px #172b1b38; transition: transform .18s ease; }
     .whatsapp:hover { transform: scale(1.06); }
     .whatsapp svg { width: 27px; height: 27px; }
@@ -841,6 +841,7 @@
     .product-compatibility { margin: 0 0 4px; color: #0f0f0f; font-family: var(--heading); font-size: 10px; font-weight: 700; line-height: 1.35; }
     .model { color: #73776f; font-size: 10px; }
     .product-info .price-template { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "final discount" "regular regular" "saving saving"; align-items: center; gap: 4px 8px; margin: 4px 0 16px; }
+    .product-info .price-template[hidden] { display: none; }
     .price-template strong { grid-area: final; color: #0f0f0f; font-family: var(--heading); font-size: 22px; font-weight: 700; }
     .price-template del { grid-area: regular; color: #73776f; font-size: 10px; }
     .price-template .discount { grid-area: discount; }
@@ -1150,23 +1151,20 @@
       const regularPriceElement = template.querySelector("del");
       const discountBadge = template.querySelector(".discount");
       const savings = template.querySelector(".saving");
-      template.hidden = false;
-
       const regularPrice = product && product.regular_price != null ? Number(product.regular_price) : null;
       const salePrice = product && product.sale_price != null ? Number(product.sale_price) : null;
       const hasDiscount = regularPrice !== null && salePrice !== null && salePrice < regularPrice;
 
       if (regularPrice === null && salePrice === null) {
-        finalPrice.textContent = "€ __,__";
-        regularPriceElement.textContent = "€ __,__";
-        discountBadge.textContent = "-__%";
-        savings.textContent = translations[activeLanguage].savePrefix + " € __,__";
-        regularPriceElement.hidden = false;
-        discountBadge.hidden = false;
-        savings.hidden = false;
+        finalPrice.textContent = "";
+        regularPriceElement.textContent = "";
+        discountBadge.textContent = "";
+        savings.textContent = "";
+        template.hidden = true;
         return;
       }
 
+      template.hidden = false;
       const currentPrice = hasDiscount ? salePrice : salePrice !== null ? salePrice : regularPrice;
       finalPrice.textContent = formatCurrency(currentPrice);
       regularPriceElement.hidden = !hasDiscount;

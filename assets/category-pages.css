@@ -48,6 +48,7 @@ a { color: inherit; text-decoration: none; }
 .product-name { min-height: 40px; margin-bottom: 7px; font-size: 12px; line-height: 1.5; }
 .product-compatibility, .product-model { margin-bottom: 5px; color: var(--muted); font-size: 10px; line-height: 1.5; }
 .product-price { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "final badge" "regular regular" "saving saving"; align-items: center; gap: 4px 8px; margin: 7px 0 14px; }
+.product-price[hidden] { display: none; }
 .product-price strong { grid-area: final; font-family: var(--heading); font-size: 20px; }
 .product-price del { grid-area: regular; color: var(--muted); font-size: 10px; }
 .sale-badge { grid-area: badge; justify-self: end; border-radius: 99px; padding: 5px 8px; background: var(--gold); color: var(--ink); font-size: 10px; font-weight: 700; }
@@ -64,7 +65,7 @@ a { color: inherit; text-decoration: none; }
 .footer a:hover { color: var(--green); }
 .footer-brand { font-family: var(--heading); font-weight: 700; color: var(--ink); }
 .category-footer-bottom { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 12px; text-align: right; }
-.footer-admin { color: #888b84; font-size: 9px; }
+.footer-admin { color: #888; font-size: 11px; }
 
 @media (max-width: 760px) {
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }

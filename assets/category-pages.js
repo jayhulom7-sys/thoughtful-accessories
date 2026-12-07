@@ -250,28 +250,26 @@ function createProductCard(product) {
   const regular = product.regular_price === null ? null : Number(product.regular_price);
   const sale = product.sale_price === null ? null : Number(product.sale_price);
   const hasDiscount = regular !== null && sale !== null && sale < regular;
+  const hasPrices = regular !== null || sale !== null;
   const finalPrice = document.createElement("strong");
   const regularPrice = document.createElement("del");
   const badge = document.createElement("span");
   badge.className = "sale-badge";
   const saving = document.createElement("span");
   saving.className = "product-saving";
-  if (regular === null && sale === null) {
-    finalPrice.textContent = "€ __,__";
-    regularPrice.textContent = "€ __,__";
-    badge.textContent = "-__%";
-    saving.textContent = activeLanguage === "pt" ? "Poupa € __,__" : "Save € __,__";
-    price.append(finalPrice, regularPrice, badge, saving);
-  } else {
+  price.hidden = !hasPrices;
+  regularPrice.hidden = !hasDiscount;
+  badge.hidden = !hasDiscount;
+  saving.hidden = !hasDiscount;
+  if (hasPrices) {
     finalPrice.textContent = formatCurrency(hasDiscount ? sale : sale !== null ? sale : regular);
-    price.append(finalPrice);
     if (hasDiscount) {
       regularPrice.textContent = formatCurrency(regular);
       badge.textContent = "-" + Math.round((regular - sale) / regular * 100) + "%";
       saving.textContent = (activeLanguage === "pt" ? "Poupa " : "Save ") + formatCurrency(regular - sale);
-      price.append(regularPrice, badge, saving);
     }
   }
+  price.append(finalPrice, regularPrice, badge, saving);
 
   const link = document.createElement("a");
   link.className = "product-cta";
